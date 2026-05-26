@@ -271,7 +271,8 @@ html.boot-loading body > :not(.loader) {
   align-items: center;
   justify-content: center;
   padding: 14px 28px;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.06);
   color: white;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
@@ -282,8 +283,8 @@ html.boot-loading body > :not(.loader) {
 }
 
 .btn-corners:hover {
-  background: rgba(255,255,255,0.05);
-  border-color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.55);
 }
 
 /* Motion pieces */
@@ -805,7 +806,9 @@ p {
   flex-direction: column;
   gap: 10px;
   flex: 1;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-top: 80px;
+  padding-bottom: 120px;
 }
 
 .journey-line {
@@ -819,7 +822,7 @@ p {
 
 .journey-item {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 16px;
   position: relative;
 }
@@ -1047,19 +1050,31 @@ p {
 .projects-horizontal-wrapper {
   position: relative;
   overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 80px;
+  padding-bottom: 120px;
 }
 
 .projects-horizontal-track {
   display: flex;
   gap: 24px;
   padding: 0 80px;
-  align-items: flex-start;
+  align-items: stretch;
   will-change: transform;
+  flex: 1;
+  min-height: 0;
 }
 
 .projects-horizontal-card {
   flex-shrink: 0;
   width: min(700px, 90vw);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
 }
 
 @media (max-width: 768px) {
@@ -1071,4 +1086,82 @@ p {
   .projects-horizontal-card {
     width: 100%;
   }
+}
+
+/* Project image dark + sand grain overlay */
+.c-glitch {
+  filter: brightness(0.85) contrast(1.05) saturate(0) grayscale(1);
+}
+
+.c-glitch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.c-glitch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+.glitch-container:hover .c-glitch {
+  filter: brightness(0.9) contrast(1.05) saturate(0.85) grayscale(0);
+}
+
+.glitch-container:hover .c-glitch::before {
+  background: rgba(0, 0, 0, 0.05);
+}
+/* Equal-height project cards */
+.case {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.caseInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.caseInfo > .motion-piece:last-child {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.caseInfo .text-sm {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Horizontal card content sizing — keep VIEW PROJECT visible */
+.projects-horizontal-card .case {
+  min-height: 0;
+}
+
+.projects-horizontal-card .c-glitch {
+  flex-shrink: 0;
+  max-height: 220px;
+}
+
+.projects-horizontal-card .caseInfo {
+  padding: 12px 0 !important;
+}
+
+.projects-horizontal-card .caseInfo .text-sm {
+  -webkit-line-clamp: 3;
+  margin-bottom: 12px !important;
 }

@@ -17,7 +17,7 @@ export default function ProjectCard({ tags, title, description, image, href }: P
       <a href={href} target="_blank" rel="noopener noreferrer" className="imageMask glitch-container">
         <div
           className="c-glitch"
-          style={{ backgroundImage: `url(${image})`, height: "300px", width: "100%", backgroundSize: "cover", backgroundPosition: "center", position: "relative" }}
+          style={{ backgroundImage: `url(${image})`, aspectRatio: "16 / 9", width: "100%", backgroundSize: "cover", backgroundPosition: "center", position: "relative" }}
         >
           <div className="glitch-img" style={{ backgroundImage: `url(${image})` }} />
           <div className="glitch-img" style={{ backgroundImage: `url(${image})` }} />
