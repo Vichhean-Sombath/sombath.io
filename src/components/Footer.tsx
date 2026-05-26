@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 export default function Footer() {
   return (
@@ -27,52 +27,6 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="fin" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div className="fin-card">
-            <div className="fin-text">
-              <span className="fin-title">COMMITS</span>
-              <span className="changePrice">
-                <span className="fin-price">1,247</span>
-                <span className="fin-change up">
-                  <svg width="8" height="12" viewBox="0 0 8 12" fill="none">
-                    <path d="M6 8H2L4 5.5L6 8Z" fill="#65A049" />
-                  </svg>
-                  12%
-                </span>
-              </span>
-            </div>
-          </div>
-          <span className="divider" />
-          <div className="fin-card">
-            <div className="fin-text">
-              <span className="fin-title">STARS</span>
-              <span className="changePrice">
-                <span className="fin-price">342</span>
-                <span className="fin-change up">
-                  <svg width="8" height="12" viewBox="0 0 8 12" fill="none">
-                    <path d="M6 8H2L4 5.5L6 8Z" fill="#65A049" />
-                  </svg>
-                  8%
-                </span>
-              </span>
-            </div>
-          </div>
-          <span className="divider" />
-          <div className="fin-card">
-            <div className="fin-text">
-              <span className="fin-title">PRS</span>
-              <span className="changePrice">
-                <span className="fin-price">56</span>
-                <span className="fin-change down">
-                  <svg width="8" height="12" viewBox="0 0 8 12" fill="none">
-                    <path d="M6 5.5H2L4 8L6 5.5Z" fill="currentColor" />
-                  </svg>
-                  3%
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div className="scrollDown">

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -705,33 +705,38 @@ p {
   height: auto;
   flex-shrink: 0;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   background: rgba(15, 15, 15, 0.55);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-right: 1px solid rgba(255,255,255,0.06);
-  padding: 40px 50px;
+  padding: 28px 36px;
 }
 
 .about-panel-inner {
   width: 100%;
   max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
 }
+
 
 .about-tags {
   display: flex;
-  gap: 8px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   list-style: none;
   padding: 0;
 }
 
 .about-heading {
-  font-size: 1.75rem;
+  font-size: 1.35rem;
   font-weight: 400;
   line-height: 1.35;
-  margin-bottom: 20px;
+  margin-bottom: 8px;
   max-width: 100%;
 }
 
@@ -746,19 +751,20 @@ p {
 }
 
 .about-body {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: rgba(255,255,255,0.55);
-  line-height: 1.7;
-  margin-bottom: 28px;
+  line-height: 1.5;
+  margin-bottom: 24px;
   max-width: 420px;
 }
 
 .about-actions {
   display: flex;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
   list-style: none;
   padding: 0;
+  margin-bottom: 32px;
 }
 
 /* Study Journey Panel */
@@ -772,14 +778,13 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 40px 48px;
+  padding: 28px 36px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  overflow-y: auto;
 }
 
 .journey-header {
-  margin-bottom: 28px;
+  margin-bottom: 16px;
   flex-shrink: 0;
 }
 
@@ -790,7 +795,7 @@ p {
   color: rgba(255,255,255,0.4);
   text-transform: uppercase;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 24px;
 }
 
 .journey-title {
@@ -807,8 +812,8 @@ p {
   gap: 10px;
   flex: 1;
   justify-content: flex-start;
-  padding-top: 80px;
-  padding-bottom: 120px;
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
 
 .journey-line {
@@ -886,10 +891,9 @@ p {
 
 /* Tech Stack Section */
 .about-techstack {
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);}
 
 .about-section-label {
   font-family: `\x27JetBrains Mono`\x27, monospace;
@@ -898,21 +902,21 @@ p {
   color: rgba(255,255,255,0.35);
   text-transform: uppercase;
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .about-tech-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .about-tech-item {
-  font-family: `\x27JetBrains Mono`\x27, monospace;
-  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
   letter-spacing: 0.5px;
   color: rgba(255,255,255,0.6);
-  padding: 6px 12px;
+  padding: 3px 8px;
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 4px;
@@ -926,10 +930,12 @@ p {
 
 /* Achievements Section */
 .about-achievements {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);}
+
+
+
 
 .about-achievement-list {
   display: flex;
@@ -1032,6 +1038,8 @@ p {
     margin-top: 20px;
     padding-top: 16px;
   }
+
+
   .about-achievement-list {
     gap: 16px;
   }
@@ -1070,7 +1078,7 @@ p {
 
 .projects-horizontal-card {
   flex-shrink: 0;
-  width: min(700px, 90vw);
+  width: min(520px, 85vw);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -1147,14 +1155,14 @@ p {
   overflow: hidden;
 }
 
-/* Horizontal card content sizing � keep VIEW PROJECT visible */
+/* Horizontal card content sizing — keep VIEW PROJECT visible */
 .projects-horizontal-card .case {
   min-height: 0;
 }
 
 .projects-horizontal-card .c-glitch {
   flex-shrink: 0;
-  max-height: 220px;
+  max-height: 300px;
 }
 
 .projects-horizontal-card .caseInfo {
@@ -1165,3 +1173,152 @@ p {
   -webkit-line-clamp: 3;
   margin-bottom: 12px !important;
 }
+/* Contact Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: #141414;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 36px;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.3s ease;
+}
+
+.modal-backdrop.open .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.modal-close:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.35);
+}
+
+.modal-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.modal-subtitle {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 28px;
+}
+
+.modal-form {
+  display: grid;
+  gap: 16px;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.4);
+}
+
+.modal-input,
+.modal-textarea {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 12px 14px;
+  color: white;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 0;
+}
+
+.modal-input:focus,
+.modal-textarea:focus {
+  border-color: rgba(255,255,255,0.45);
+}
+
+.modal-input::placeholder,
+.modal-textarea::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+.modal-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.modal-submit {
+  margin-top: 8px;
+}
+
+.modal-status {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.modal-status.success {
+  color: #65A049;
+}
+
+.modal-status.error {
+  color: #E04F4F;
+}
+
+@media (max-width: 640px) {
+  .modal-panel {
+    padding: 24px;
+  }
+}
+
+
+
+
+

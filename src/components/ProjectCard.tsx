@@ -9,9 +9,10 @@ interface ProjectCardProps {
   description: string;
   image: string;
   href: string;
+  live?: string;
 }
 
-export default function ProjectCard({ tags, title, description, image, href }: ProjectCardProps) {
+export default function ProjectCard({ tags, title, description, image, href, live }: ProjectCardProps) {
   return (
     <div className="case">
       <a href={href} target="_blank" rel="noopener noreferrer" className="imageMask glitch-container">
@@ -38,10 +39,18 @@ export default function ProjectCard({ tags, title, description, image, href }: P
           {description}
         </MotionText>
         <MotionText delay={300}>
-          <a href={href} target="_blank" rel="noopener noreferrer" className="btn-corners relative">
-            <CornerDecorations />
-            <span>VIEW PROJECT</span>
-          </a>
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+            <a href={href} target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+              <CornerDecorations />
+              <span>VIEW PROJECT</span>
+            </a>
+            {live && (
+              <a href={live} target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                <CornerDecorations />
+                <span>LIVE</span>
+              </a>
+            )}
+          </div>
         </MotionText>
       </div>
     </div>
