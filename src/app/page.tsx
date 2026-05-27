@@ -12,6 +12,7 @@ import ProgressIndicator from "@/components/ProgressIndicator";
 import HeroSection from "@/components/HeroSection";
 import AboutJourneySection from "@/components/AboutJourneySection";
 import ProjectsSection from "@/components/ProjectsSection";
+import MyProjects from "@/components/MyProjects";
 import SideProjects from "@/components/SideProjects";
 import SkillsLogos from "@/components/SkillsLogos";
 
@@ -31,6 +32,7 @@ export default function Home() {
           <HeroSection />
           <AboutJourneySection />
           <ProjectsSection />
+          <MyProjects />
           <SideProjects />
           <SkillsLogos />
         </main>
@@ -40,7 +42,3 @@ export default function Home() {
     </>
   );
 }
-
-
-
-

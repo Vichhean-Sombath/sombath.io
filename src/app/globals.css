@@ -334,6 +334,7 @@ html.boot-loading body > :not(.loader) {
   background-size: cover;
   background-position: center;
   opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .glitch-img:nth-child(2) {
@@ -1099,6 +1100,7 @@ p {
 /* Project image dark + sand grain overlay */
 .c-glitch {
   filter: brightness(0.85) contrast(1.05) saturate(0) grayscale(1);
+  transition: filter 0.45s ease;
 }
 
 .c-glitch::before {
@@ -1108,6 +1110,7 @@ p {
   z-index: 2;
   background: rgba(0, 0, 0, 0.2);
   pointer-events: none;
+  transition: background 0.45s ease;
 }
 
 .c-glitch::after {
@@ -1322,3 +1325,229 @@ p {
 
 
 
+
+/* ============================================
+   MyProjects Hover Overlay
+   ============================================ */
+
+/* Full-screen blurred backdrop behind overlay */
+.project-hover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 149;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px) saturate(0.85);
+  -webkit-backdrop-filter: blur(14px) saturate(0.85);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-hover-backdrop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project-hover-overlay {
+  position: fixed;
+  top: 10vh;
+  left: 10vw;
+  right: 10vw;
+  bottom: 10vh;
+  padding: 8px;
+  z-index: 150;
+  display: flex;
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(16px) saturate(0.9);
+  -webkit-backdrop-filter: blur(16px) saturate(0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              backdrop-filter 0.45s ease;
+}
+
+.project-hover-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.project-hover-left {
+  position: relative;
+  width: 45%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48px;
+}
+
+.project-hover-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.7) saturate(0.3);
+  transition: filter 0.5s ease;
+}
+
+.project-hover-video-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 16px 24px 0;
+}
+
+.project-hover-video-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85) saturate(0.5);
+  transition: filter 0.5s ease;
+}
+
+.project-hover-overlay.visible .project-hover-video-top {
+  filter: brightness(0.95) saturate(0.85);
+}
+
+.project-hover-poster-fallback {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.85) saturate(0.5);
+  transition: filter 0.5s ease;
+}
+
+.project-hover-overlay.visible .project-hover-poster-fallback {
+  filter: brightness(0.95) saturate(0.85);
+}
+
+.project-hover-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 15, 15, 0.95) 0%,
+    rgba(15, 15, 15, 0.4) 50%,
+    rgba(15, 15, 15, 0.2) 100%
+  );
+}
+
+.project-hover-left-content {
+  position: relative;
+  z-index: 2;
+}
+
+.project-hover-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.project-hover-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.project-hover-right {
+  width: 55%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-hover-right-inner {
+  padding: 24px 48px 48px;
+}
+
+.project-hover-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 14px;
+}
+
+.project-hover-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.project-hover-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-hover-tech-item {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.project-hover-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .project-hover-overlay {
+    flex-direction: column;
+    top: 5vh;
+    left: 5vw;
+    right: 5vw;
+    bottom: 5vh;
+  }
+
+  .project-hover-left {
+    width: 100%;
+    height: 40%;
+    min-height: 220px;
+    padding: 32px;
+  }
+
+  .project-hover-right {
+    width: 100%;
+    height: 60%;
+    padding: 32px;
+  }
+
+  .project-hover-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-hover-overlay {
+    top: 4vh;
+    left: 4vw;
+    right: 4vw;
+    bottom: 4vh;
+  }
+
+  .project-hover-left,
+  .project-hover-right {
+    padding: 24px;
+  }
+}
