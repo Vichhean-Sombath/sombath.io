@@ -7,6 +7,7 @@ import CornerDecorations from "./CornerDecorations";
 interface MyProject {
   id: string;
   name: string;
+  categories: string[];
   techstack: string[];
   description: string;
   href: string;
@@ -19,6 +20,7 @@ const myProjects: MyProject[] = [
   {
     id: "riksa",
     name: "RIKSA",
+    categories: ["Competition", "Mobile"],
     techstack: ["Flutter", "SpringBoot", "Firebase"],
     description: "ACLEDA Bank Plc. Mobile Development Competition entry. A GenZ-focused mobile app built with Flutter and SpringBoot.",
     href: "https://github.com/sombath/riksa",
@@ -28,6 +30,7 @@ const myProjects: MyProject[] = [
   {
     id: "cinema-slop",
     name: "Cinema Slop",
+    categories: ["Internship", "Full-Stack"],
     techstack: ["ASP.NET MVC", "Tailwind CSS", "jQuery", "AJAX"],
     description: "Full-stack cinema ticket booking system developed during internship at ACLEDA University of Business.",
     href: "https://github.com/sombath/cinema-slop",
@@ -37,6 +40,7 @@ const myProjects: MyProject[] = [
   {
     id: "the-ds",
     name: "The DS",
+    categories: ["E-Commerce", "Full-Stack"],
     techstack: ["Laravel 11", "Tailwind CSS", "jQuery", "AJAX"],
     description: "E-commerce platform for The DS clothing store with AI chatbot, Bakong KHQR payments, and Telegram notifications.",
     href: "https://github.com/rezio23/TheDS-Store.git",
@@ -46,6 +50,7 @@ const myProjects: MyProject[] = [
   {
     id: "bacii-educator",
     name: "Bacii-Educator",
+    categories: ["Education", "Frontend"],
     techstack: ["React", "Node.js", "Tailwind CSS", "GSAP"],
     description: "Interactive educational platform with smooth animations and modern UI for enhanced learning experiences.",
     href: "https://github.com/sombath/bacii-educator",
@@ -55,6 +60,7 @@ const myProjects: MyProject[] = [
   {
     id: "eshub",
     name: "ESHub",
+    categories: ["Final Project", "AI"],
     techstack: ["Kotlin", "Jetpack Compose", "Firebase"],
     description: "An AI-powered Android study companion built as a final project for CS 218 - Mobile Development for Android. The app helps students learn English, Khmer, and Chinese grammar, generate practice quizzes, chat with multiple AI models, translate text, summarize documents, and manage personal study notes.",
     href: "https://github.com/rezio23/EsHub.git",
@@ -64,6 +70,7 @@ const myProjects: MyProject[] = [
   {
     id: "jakra",
     name: "JakraE-Learning",
+    categories: ["First Website", "Education"],
     techstack: ["HTML", "CSS", "JavaScript", "jQuery"],
     description: "My first completed frontend Website with HTML5, CSS3, and Vanilla JavaScript. Jakra is designed to provide students with a seamless online education experience, featuring a sophisticated UI that honors the Khmer language and culture while maintaining modern web standards.",
     href: "https://github.com/rezio23/jakraelearning.git",
@@ -73,6 +80,7 @@ const myProjects: MyProject[] = [
   {
     id: "varman",
     name: "VarmanTourism",
+    categories: ["First Project"],
     techstack: ["HTML", "CSS"],
     description: "My first complete frontend project and my first step into web development. It is a static tourism website built entirely with HTML and CSS, created to explore the fundamentals of building web pages and styling them from scratch.",
     href: "https://github.com/rezio23/JakraTourism.git",
@@ -153,14 +161,14 @@ export default function MyProjects() {
                     display: "flex",
                     gap: "8px",
                     flexWrap: "wrap",
-                    marginBottom: "16px",
+                    marginBottom: "12px",
                     listStyle: "none",
                     padding: 0,
                   }}
                 >
-                  {project.techstack.map((tech) => (
-                    <li key={tech} className="tag">
-                      {tech}
+                  {project.categories.map((cat) => (
+                    <li key={cat} className="category-tag">
+                      {cat}
                     </li>
                   ))}
                 </ul>
@@ -177,6 +185,24 @@ export default function MyProjects() {
                 >
                   {project.description}
                 </p>
+
+                <ul
+                  style={{
+                    display: "flex",
+                    gap: "8px",
+                    flexWrap: "wrap",
+                    marginTop: "16px",
+                    marginBottom: "0",
+                    listStyle: "none",
+                    padding: 0,
+                  }}
+                >
+                  {project.techstack.map((tech) => (
+                    <li key={tech} className="tag">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
 
                 <div style={{ display: "flex", gap: "10px", marginTop: "20px", flexWrap: "wrap" }}>
                   <a
@@ -232,6 +258,9 @@ export default function MyProjects() {
             <div className="project-hover-left-content">
               <h2 className="project-hover-title">{activeProject.name}</h2>
               <ul className="project-hover-tags">
+                {activeProject.categories.map((cat) => (
+                  <li key={cat} className="category-tag">{cat}</li>
+                ))}
                 {activeProject.techstack.map((tech) => (
                   <li key={tech} className="tag">{tech}</li>
                 ))}
