@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useLayoutEffect, useState, useEffect } from "react";
 import { gsap } from "gsap";
@@ -125,7 +125,7 @@ export default function ProjectsSection() {
     <div id="projects" className="projects-horizontal-wrapper" ref={wrapperRef}>
       <div className="container" style={{ maxWidth: "100%", padding: "20px 0 20px 80px" }}>
         <MotionText as="h2" className="text-xs font-mono text-text-secondary tracking-widest uppercase mb-12">
-          Selected Projects
+          Top Projects
         </MotionText>
       </div>
 

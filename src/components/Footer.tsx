@@ -23,7 +23,7 @@ export default function Footer() {
             S
           </div>
           <p className="small" style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)", maxWidth: "200px", lineHeight: 1.5 }}>
-            I&nbsp;turn complex problems into&nbsp;elegant solutions
+            Vichhean&nbsp;Sombath&nbsp;<br></br>Built with TypeScript & Next.js
           </p>
         </div>
 

@@ -44,6 +44,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   overflow: scroll;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -958,8 +959,14 @@ p {
   border-color: rgba(255,255,255,0.15);
 }
 
-/* Achievements Section */
-.about-achievements {
+/* Certifications Section */
+.about-certifications {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);}
+
+/* Experiences Section */
+.about-experiences {
   margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid rgba(255,255,255,0.06);}
@@ -1064,7 +1071,8 @@ p {
     margin-top: 24px;
     padding-top: 16px;
   }
-  .about-achievements {
+  .about-certifications,
+  .about-experiences {
     margin-top: 20px;
     padding-top: 16px;
   }
@@ -1357,7 +1365,7 @@ p {
 
 
 /* ============================================
-   MyProjects Hover Overlay
+   MyProjects detail panel
    ============================================ */
 
 /* Full-screen blurred backdrop behind overlay */
@@ -1403,6 +1411,31 @@ p {
   opacity: 1;
   pointer-events: auto;
   transform: scale(1);
+}
+
+.project-hover-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.project-hover-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
 }
 
 .project-hover-left {

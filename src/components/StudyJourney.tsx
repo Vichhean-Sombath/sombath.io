@@ -207,11 +207,3 @@ export default function StudyJourney() {
     </div>
   );
 }
-
-
-
-
-
-
-
-

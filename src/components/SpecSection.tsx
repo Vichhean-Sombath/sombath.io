@@ -4,7 +4,7 @@ import MotionText from "./MotionText";
 import CornerDecorations from "./CornerDecorations";
 
 export default function SpecSection() {
-  const tags = ["FULL-STACK", "SYSTEMS", "ALGORITHMS", "AI/ML", "BLOCKCHAIN", "OPEN SOURCE"];
+  const tags = ["WEB APPLICATION", "SYSTEMS", "ALGORITHMS", "OPEN SOURCE"];
 
   return (
     <div id="about" className="section">
@@ -17,33 +17,16 @@ export default function SpecSection() {
 
         <MotionText as="h2" className="text-2xl md:text-4xl font-normal leading-tight mb-8" style={{ maxWidth: "800px" }}>
           <b>I specialize in</b> backend architecture,
-          <span style={{ display: "inline-block", verticalAlign: "middle", margin: "0 6px" }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <line x1="3" y1="9" x2="21" y2="9" />
-              <line x1="9" y1="21" x2="9" y2="9" />
-            </svg>
-          </span>
+          <span style={{ display: "inline-block", verticalAlign: "middle", margin: "0 6px" }}></span>
           web applications,
-          <span style={{ display: "inline-block", verticalAlign: "middle", margin: "0 6px" }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <path d="M2 12l10 5 10-5" />
-            </svg>
-          </span>
+          <span style={{ display: "inline-block", verticalAlign: "middle", margin: "0 6px" }}></span>
           distributed systems, and
-          <span style={{ display: "inline-block", verticalAlign: "middle", margin: "0 6px" }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
-            </svg>
-          </span>
-          machine learning
+          <span style={{ display: "inline-block", verticalAlign: "middle", margin: "0 6px" }}></span>
+          database designed
         </MotionText>
 
         <MotionText as="p" className="text-sm md:text-base text-text-secondary leading-relaxed mb-10" delay={200} style={{ maxWidth: "600px" }}>
-          I&nbsp;am currently open to&nbsp;software engineering internships and&nbsp;full-time roles
+          I&nbsp;am currently open to&nbsp;software engineering internships and&nbsp;part-time roles
           in&nbsp;product-driven companies. I&nbsp;am also available for&nbsp;selected open-source
           contributions and&nbsp;freelance projects.
         </MotionText>

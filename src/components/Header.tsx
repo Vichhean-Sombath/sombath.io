@@ -1,6 +1,10 @@
 "use client";
 
+import { useContact } from "./ContactContext";
+
 export default function Header() {
+  const { openContact } = useContact();
+
   return (
     <header className="header">
       <div className="logoBlock">
@@ -21,12 +25,12 @@ export default function Header() {
             <path d="M4 0H0L4 4V0Z" fill="white" />
           </svg>
         </a>
-        <a href="mailto:hello@sombath.io" className="link-item">
+        <button type="button" onClick={openContact} className="link-item">
           <span>Contact</span>
           <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
             <path d="M4 0H0L4 4V0Z" fill="white" />
           </svg>
-        </a>
+        </button>
       </nav>
     </header>
   );

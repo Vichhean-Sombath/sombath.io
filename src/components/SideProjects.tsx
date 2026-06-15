@@ -5,21 +5,22 @@ import CornerDecorations from "./CornerDecorations";
 
 const sideProjects = [
   {
-    title: "Competitive Programming",
-    description: "Solutions and&nbsp;templates for&nbsp;ICPC, Codeforces, and&nbsp;LeetCode contests. Focus on&nbsp;graph theory, dynamic programming, and&nbsp;number theory.",
+    title: "The DS",
+    description: "E-commerce platform for The DS clothing store with AI chatbot, Bakong KHQR payments, and Telegram notifications.",
     soon: false,
-    href: "https://github.com/sombath/cp",
+    href: "https://github.com/rezio23/TheDS-Store.git",
   },
   {
-    title: "DevUtils CLI",
-    description: "A&nbsp;collection of&nbsp;command-line utilities for&nbsp;developers: JSON formatter, regex tester, base64 encoder, and&nbsp;HTTP request builder.",
-    soon: true,
+    title: "Bacii-Educator",
+    description: "Interactive educational platform with smooth animations and modern UI for enhanced learning experiences.",
+    soon: false,
+    href: "https://github.com/sombath/bacii-educator",
   },
   {
-    title: "System Design Notes",
-    description: "Comprehensive notes on&nbsp;designing scalable systems: load balancers, databases, caching strategies, message queues, and&nbsp;microservices.",
+    title: "ESHub",
+    description: "An AI-powered Android study companion built as a final project for CS 218 - Mobile Development for Android. The app helps students learn English, Khmer, and Chinese grammar, generate practice quizzes, chat with multiple AI models, translate text, summarize documents, and manage personal study notes.",
     soon: false,
-    href: "https://github.com/sombath/system-design",
+    href: "https://github.com/rezio23/EsHub.git",
   },
 ];
 

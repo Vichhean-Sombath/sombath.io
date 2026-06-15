@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import MotionText from "./MotionText";
 import CornerDecorations from "./CornerDecorations";
 
@@ -18,54 +18,14 @@ interface MyProject {
 
 const myProjects: MyProject[] = [
   {
-    id: "riksa",
-    name: "RIKSA",
-    categories: ["Competition", "Mobile"],
-    techstack: ["Flutter", "SpringBoot", "Firebase"],
-    description: "ACLEDA Bank Plc. Mobile Development Competition entry. A GenZ-focused mobile app built with Flutter and SpringBoot.",
-    href: "https://github.com/sombath/riksa",
-    live: "#",
-    image: "/projects/portfolio.svg",
-  },
-  {
-    id: "cinema-slop",
-    name: "Cinema Slop",
-    categories: ["Internship", "Full-Stack"],
-    techstack: ["ASP.NET MVC", "Tailwind CSS", "jQuery", "AJAX"],
-    description: "Full-stack cinema ticket booking system developed during internship at ACLEDA University of Business.",
-    href: "https://github.com/sombath/cinema-slop",
+    id: "cines",
+    name: "CineS",
+    categories: ["Web App", "Entertain"],
+    techstack: ["Node.js", "React", "Oracle"],
+    description: "This project was built as a final exam project for a Database (Oracle) course.",
+    href: "https://github.com/rezio23/CineS.git",
     live: "#",
     image: "/projects/algo-viz.svg",
-  },
-  {
-    id: "the-ds",
-    name: "The DS",
-    categories: ["E-Commerce", "Full-Stack"],
-    techstack: ["Laravel 11", "Tailwind CSS", "jQuery", "AJAX"],
-    description: "E-commerce platform for The DS clothing store with AI chatbot, Bakong KHQR payments, and Telegram notifications.",
-    href: "https://github.com/rezio23/TheDS-Store.git",
-    live: "#",
-    image: "/projects/chat.svg",
-  },
-  {
-    id: "bacii-educator",
-    name: "Bacii-Educator",
-    categories: ["Education", "Frontend"],
-    techstack: ["React", "Node.js", "Tailwind CSS", "GSAP"],
-    description: "Interactive educational platform with smooth animations and modern UI for enhanced learning experiences.",
-    href: "https://github.com/sombath/bacii-educator",
-    live: "#",
-    image: "/projects/ml-api.svg",
-  },
-  {
-    id: "eshub",
-    name: "ESHub",
-    categories: ["Final Project", "AI"],
-    techstack: ["Kotlin", "Jetpack Compose", "Firebase"],
-    description: "An AI-powered Android study companion built as a final project for CS 218 - Mobile Development for Android. The app helps students learn English, Khmer, and Chinese grammar, generate practice quizzes, chat with multiple AI models, translate text, summarize documents, and manage personal study notes.",
-    href: "https://github.com/rezio23/EsHub.git",
-    live: "#",
-    image: "/projects/portfolio.svg",
   },
   {
     id: "jakra",
@@ -92,30 +52,29 @@ const myProjects: MyProject[] = [
 export default function MyProjects() {
   const [activeProject, setActiveProject] = useState<MyProject | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const enterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleEnter = useCallback((project: MyProject) => {
-    if (leaveTimer.current) {
-      clearTimeout(leaveTimer.current);
-      leaveTimer.current = null;
-    }
-    enterTimer.current = setTimeout(() => {
-      setActiveProject(project);
-      requestAnimationFrame(() => setIsVisible(true));
-    }, 120);
+  const openProject = useCallback((project: MyProject) => {
+    setActiveProject(project);
+    requestAnimationFrame(() => setIsVisible(true));
   }, []);
 
-  const handleLeave = useCallback(() => {
-    if (enterTimer.current) {
-      clearTimeout(enterTimer.current);
-      enterTimer.current = null;
-    }
-    leaveTimer.current = setTimeout(() => {
-      setIsVisible(false);
-      setTimeout(() => setActiveProject(null), 480);
-    }, 150);
+  const closeProject = useCallback(() => {
+    setIsVisible(false);
+    setTimeout(() => setActiveProject(null), 480);
   }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeProject();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isVisible, closeProject]);
 
   return (
     <div id="my-projects" className="section">
@@ -146,9 +105,9 @@ export default function MyProjects() {
                   flexDirection: "column",
                   justifyContent: "space-between",
                   transition: "border-color 0.3s ease, background 0.3s ease",
+                  cursor: "pointer",
                 }}
-                onMouseEnter={() => handleEnter(project)}
-                onMouseLeave={handleLeave}
+                onClick={() => openProject(project)}
               >
                 <CornerDecorations />
 
@@ -205,28 +164,14 @@ export default function MyProjects() {
                 </ul>
 
                 <div style={{ display: "flex", gap: "10px", marginTop: "20px", flexWrap: "wrap" }}>
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
                     className="btn-corners relative"
                     style={{ padding: "10px 20px", fontSize: "11px" }}
                   >
                     <CornerDecorations />
-                    <span>See project</span>
-                  </a>
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-corners relative"
-                      style={{ padding: "10px 20px", fontSize: "11px" }}
-                    >
-                      <CornerDecorations />
-                      <span>Live</span>
-                    </a>
-                  )}
+                    <span>View Project</span>
+                  </button>
                 </div>
               </div>
             </MotionText>
@@ -235,21 +180,31 @@ export default function MyProjects() {
       </div>
 
       {/* Full-screen blurred backdrop */}
-      <div className={"project-hover-backdrop " + (isVisible && activeProject ? "visible" : "")} />
+      <div
+        className={"project-hover-backdrop " + (isVisible && activeProject ? "visible" : "")}
+        onClick={closeProject}
+      />
 
-      {/* Hover Overlay */}
+      {/* Project detail panel */}
       <div
         className={`project-hover-overlay ${isVisible && activeProject ? "visible" : ""}`}
-        onMouseEnter={() => {
-          if (leaveTimer.current) {
-            clearTimeout(leaveTimer.current);
-            leaveTimer.current = null;
-          }
+        onClick={(e) => {
+          if (e.currentTarget === e.target) closeProject();
         }}
-        onMouseLeave={handleLeave}
       >
         {activeProject && (
-          <div className="project-hover-left">
+          <button
+            type="button"
+            className="project-hover-close"
+            onClick={closeProject}
+            aria-label="Close project details"
+          >
+            ×
+          </button>
+        )}
+
+        {activeProject && (
+          <div className="project-hover-left" onClick={(e) => e.stopPropagation()}>
             <div
               className="project-hover-image"
               style={{ backgroundImage: `url(${activeProject.image})` }}
@@ -270,7 +225,7 @@ export default function MyProjects() {
         )}
 
         {activeProject && (
-          <div className="project-hover-right">
+          <div className="project-hover-right" onClick={(e) => e.stopPropagation()}>
             <div className="project-hover-video-wrapper">
               {activeProject.video ? (
                 <video

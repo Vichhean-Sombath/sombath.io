@@ -15,10 +15,18 @@ import ProjectsSection from "@/components/ProjectsSection";
 import MyProjects from "@/components/MyProjects";
 import SideProjects from "@/components/SideProjects";
 import SkillsLogos from "@/components/SkillsLogos";
+import { ContactProvider } from "@/components/ContactContext";
+import ContactModal from "@/components/ContactModal";
+import { useContact } from "@/components/ContactContext";
+
+function ContactModalConsumer() {
+  const { isOpen, closeContact } = useContact();
+  return <ContactModal isOpen={isOpen} onClose={closeContact} />;
+}
 
 export default function Home() {
   return (
-    <>
+    <ContactProvider>
       <Loader />
       <CustomCursor />
       <NoiseOverlay />
@@ -39,6 +47,7 @@ export default function Home() {
       </FrameScreen>
 
       <Footer />
-    </>
+      <ContactModalConsumer />
+    </ContactProvider>
   );
 }

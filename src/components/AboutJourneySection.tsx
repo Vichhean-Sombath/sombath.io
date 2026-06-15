@@ -7,6 +7,7 @@ import MotionText from "./MotionText";
 import CornerDecorations from "./CornerDecorations";
 import SpecSection from "./SpecSection";
 import StudyJourney from "./StudyJourney";
+import { useContact } from "./ContactContext";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -26,40 +27,7 @@ const tags = ["FULL-STACK", "SYSTEMS", "ALGORITHMS", "AI/ML", "OPEN SOURCE"];
 
 export default function AboutJourneySection() {
   const [isMobile, setIsMobile] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [formData, setFormData] = useState({ fullName: "", email: "", phone: "", subject: "", message: "" });
-  const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-
-  const openModal = () => { setModalOpen(true); setStatus("idle"); };
-  const closeModal = () => setModalOpen(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setStatus("idle");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      if (res.ok) {
-        setStatus("success");
-        setFormData({ fullName: "", email: "", phone: "", subject: "", message: "" });
-      } else {
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  const { openContact, closeContact, isOpen } = useContact();
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -109,7 +77,7 @@ export default function AboutJourneySection() {
     <div ref={wrapperRef} className="about-journey-wrapper">
       <div ref={trackRef} className="about-journey-track">
         {/* About Panel */}
-        <div className="about-panel">
+        <div id="about" className="about-panel">
           <div className="about-panel-inner">
             <ul className="about-tags">
               {tags.map((tag) => (
@@ -119,40 +87,20 @@ export default function AboutJourneySection() {
 
             <MotionText as="h2" className="about-heading">
               <b>I specialize in</b> backend architecture,
-              <span className="about-icon-wrap">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <line x1="3" y1="9" x2="21" y2="9" />
-                  <line x1="9" y1="21" x2="9" y2="9" />
-                </svg>
-              </span>
               web applications,
-              <span className="about-icon-wrap">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                  <path d="M2 17l10 5 10-5" />
-                  <path d="M2 12l10 5 10-5" />
-                </svg>
-              </span>
               distributed systems, and
-              <span className="about-icon-wrap">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
-                </svg>
-              </span>
-              machine learning
+              database designed
             </MotionText>
 
             <MotionText as="p" className="about-body" delay={200}>
-              I am currently open to software engineering internships and full-time roles
+              I am currently open to software engineering internships and part-time roles
               in product-driven companies. I am also available for selected open-source
               contributions and freelance projects.
             </MotionText>
 
             <ul className="about-actions">
               <MotionText as="li" delay={300}>
-                <button type="button" onClick={openModal} className="btn-corners relative">
+                <button type="button" onClick={openContact} className="btn-corners relative">
                   <CornerDecorations />
                   <span>GET IN TOUCH</span>
                 </button>
@@ -192,25 +140,43 @@ export default function AboutJourneySection() {
               </div>
             </div>
 
-            <div className="about-achievements">
-              <span className="about-section-label">Recent Achievements</span>
+            <div className="about-certifications">
+              <span className="about-section-label">Certification</span>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <MotionText delay={500}>
                   <a href="https://verify.gov.kh/verify/aFniUn9MuSXdD7FNjYrlz?key=1d2a32e096875d26e765371b89b868899945370a577e6a63e3f3f23db62e659c" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                     <CornerDecorations />
-                    <span>BACII</span>
+                    <span>BACII24</span>
                   </a>
                 </MotionText>
                 <MotionText delay={600}>
-                  <a href="/vichheansombath-outstanding.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                  <a href="https://verify.gov.kh/verify/aFniUn9MuSXdD7FNjYrlz?key=1d2a32e096875d26e765371b89b868899945370a577e6a63e3f3f23db62e659c" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                     <CornerDecorations />
-                    <span>CSE Outstanding</span>
+                    <span>B9Y1 Outstanding</span>
                   </a>
                 </MotionText>
-                <MotionText delay={700}>
-                  <a href="/certificate2.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+              </div>
+            </div>
+
+            <div className="about-experiences">
+              <span className="about-section-label">Experiences</span>
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                <MotionText delay={800}>
+                  <a href="/experience1.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                     <CornerDecorations />
-                    <span>Upcoming</span>
+                    <span>12th RSA Clerical Officer Exam</span>
+                  </a>
+                </MotionText>
+                <MotionText delay={900}>
+                  <a href="/experience2.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                    <CornerDecorations />
+                    <span>AUB KNY</span>
+                  </a>
+                </MotionText>
+                <MotionText delay={1000}>
+                  <a href="/experience3.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                    <CornerDecorations />
+                    <span>WISE</span>
                   </a>
                 </MotionText>
               </div>
@@ -244,44 +210,6 @@ export default function AboutJourneySection() {
         </div>
       </div>
 
-      {/* Contact Modal */}
-      <div className={`modal-backdrop ${modalOpen ? "open" : ""}`} onClick={closeModal}>
-        <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-          <button type="button" className="modal-close" onClick={closeModal}>×</button>
-          <h3 className="modal-title">Get in Touch</h3>
-          <p className="modal-subtitle">Send a message directly to my Telegram.</p>
-          <form onSubmit={handleSubmit} className="modal-form">
-            <div className="modal-field">
-              <label className="modal-label">Full Name</label>
-              <input name="fullName" value={formData.fullName} onChange={handleChange} required className="modal-input" placeholder="John Doe" />
-            </div>
-            <div className="modal-field">
-              <label className="modal-label">Email</label>
-              <input name="email" type="email" value={formData.email} onChange={handleChange} required className="modal-input" placeholder="john@example.com" />
-            </div>
-            <div className="modal-field">
-              <label className="modal-label">Phone</label>
-              <input name="phone" type="tel" value={formData.phone} onChange={handleChange} className="modal-input" placeholder="+855 12 345 678" />
-            </div>
-            <div className="modal-field">
-              <label className="modal-label">Subject</label>
-              <input name="subject" value={formData.subject} onChange={handleChange} required className="modal-input" placeholder="Project inquiry" />
-            </div>
-            <div className="modal-field">
-              <label className="modal-label">Message</label>
-              <textarea name="message" value={formData.message} onChange={handleChange} required className="modal-textarea" placeholder="Tell me about your project..." />
-            </div>
-            <div className="modal-submit">
-              <button type="submit" disabled={submitting} className="btn-corners relative" style={{ width: "100%" }}>
-                <CornerDecorations />
-                <span>{submitting ? "SENDING..." : "SEND MESSAGE"}</span>
-              </button>
-            </div>
-            {status === "success" && <p className="modal-status success">Message sent successfully.</p>}
-            {status === "error" && <p className="modal-status error">Failed to send. Please try again.</p>}
-          </form>
-        </div>
-      </div>
     </div>
   );
 }

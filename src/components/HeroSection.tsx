@@ -3,8 +3,11 @@
 import MotionText from "./MotionText";
 import CornerDecorations from "./CornerDecorations";
 import StudentCard from "./StudentCard";
+import { useContact } from "./ContactContext";
 
 export default function HeroSection() {
+  const { openContact } = useContact();
+
   return (
     <div
       id="hero-content"
@@ -62,14 +65,14 @@ export default function HeroSection() {
             className="text-sm md:text-base text-text-secondary leading-relaxed mb-8"
             delay={150}
           >
-            I build full-stack web applications and distributed systems that solve real-world problems — from the first database query to the last pixel on screen.
+            I build full-stack web applications and distributed systems that solve real-world problems from the first database query to the last pixel on screen.
           </MotionText>
 
           <MotionText delay={300}>
-            <a href="mailto:hello@sombath.io" className="btn-corners relative">
+            <button type="button" onClick={openContact} className="btn-corners relative">
               <CornerDecorations />
               <span>GET IN TOUCH</span>
-            </a>
+            </button>
           </MotionText>
         </div>
 
