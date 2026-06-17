@@ -24,7 +24,7 @@ const myProjects: MyProject[] = [
     techstack: ["Node.js", "React", "Oracle"],
     description: "This project was built as a final exam project for a Database (Oracle) course.",
     href: "https://github.com/rezio23/CineS.git",
-    live: "#",
+    live: "https://github.com/rezio23/CineS.git",
     image: "/projects/algo-viz.svg",
   },
   {
@@ -34,7 +34,7 @@ const myProjects: MyProject[] = [
     techstack: ["HTML", "CSS", "JavaScript", "jQuery"],
     description: "My first completed frontend Website with HTML5, CSS3, and Vanilla JavaScript. Jakra is designed to provide students with a seamless online education experience, featuring a sophisticated UI that honors the Khmer language and culture while maintaining modern web standards.",
     href: "https://github.com/rezio23/jakraelearning.git",
-    live: "#",
+    live: "https://jakraelearning.vercel.app/",
     image: "/projects/algo-viz.svg",
   },
   {
@@ -44,7 +44,7 @@ const myProjects: MyProject[] = [
     techstack: ["HTML", "CSS"],
     description: "My first complete frontend project and my first step into web development. It is a static tourism website built entirely with HTML and CSS, created to explore the fundamentals of building web pages and styling them from scratch.",
     href: "https://github.com/rezio23/JakraTourism.git",
-    live: "#",
+    live: "https://jakrabybath.vercel.app/",
     image: "/projects/chat.svg",
   },
 ];

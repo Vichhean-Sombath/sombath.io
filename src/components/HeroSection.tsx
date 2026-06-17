@@ -36,18 +36,17 @@ export default function HeroSection() {
       >
         {/* Left: text */}
         <div
+          className="text-center md:text-left"
           style={{
             flex: "1 1 380px",
-            textAlign: "left",
             position: "relative",
           }}
         >
           <div
-            className="logoTitle"
+            className="logoTitle justify-center md:justify-start"
             style={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "flex-start",
               gap: "12px",
               marginBottom: "24px",
             }}

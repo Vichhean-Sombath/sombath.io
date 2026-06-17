@@ -150,13 +150,135 @@ html.boot-loading body > :not(.loader) {
   z-index: 100;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 24px;
   padding: 24px 40px;
   pointer-events: none;
 }
 
 .header > * {
   pointer-events: auto;
+}
+
+.logoBlock {
+  margin-right: auto;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .menu-bar {
+    display: block;
+    width: 18px;
+    height: 1px;
+    background: white;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+
+  .menu-bar.open:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-bar.open:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+
+  .menu-bar.open:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .mobile-nav {
+    display: block;
+    position: absolute;
+    top: calc(100% - 1px);
+    right: 0;
+    width: min(280px, calc(100vw - 32px));
+    background: #0f0f0f;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 16px 24px;
+    z-index: 10;
+    transform-origin: top right;
+    transform: perspective(600px) rotateX(-12deg) translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease;
+  }
+
+  .mobile-nav.open {
+    transform: perspective(600px) rotateX(0deg) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-nav a,
+  .mobile-nav button {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .mobile-nav.open a,
+  .mobile-nav.open button {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-nav.open a:nth-child(1) { transition-delay: 0.05s; }
+  .mobile-nav.open a:nth-child(2) { transition-delay: 0.1s; }
+  .mobile-nav.open a:nth-child(3) { transition-delay: 0.15s; }
+  .mobile-nav.open a:nth-child(4) { transition-delay: 0.2s; }
+  .mobile-nav.open button { transition-delay: 0.25s; }
+
+  .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 16px 20px;
+  }
 }
 
 /* Footer */
@@ -175,6 +297,16 @@ html.boot-loading body > :not(.loader) {
 
 .footer > * {
   pointer-events: auto;
+}
+
+@media (max-width: 640px) {
+  .footer {
+    position: relative;
+    padding: 40px 20px;
+  }
+  .footer .scrollDown {
+    display: none;
+  }
 }
 
 /* Noise */
@@ -1125,6 +1257,12 @@ p {
 }
 
 @media (max-width: 768px) {
+  .projects-horizontal-wrapper {
+    min-height: auto;
+    padding-top: 60px;
+    padding-bottom: 80px;
+    width: auto;
+  }
   .projects-horizontal-track {
     flex-direction: column;
     padding: 0;
@@ -1132,6 +1270,7 @@ p {
   }
   .projects-horizontal-card {
     width: 100%;
+    padding: 0 16px;
   }
 }
 

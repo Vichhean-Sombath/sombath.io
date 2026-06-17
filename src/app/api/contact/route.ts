@@ -15,14 +15,14 @@ export async function POST(request: Request) {
     }
 
     const text = [
-      "📬 New Contact Message",
+      "New Contact Message",
       "",
-      `👤 Name: ${fullName || "N/A"}`,
-      `📧 Email: ${email || "N/A"}`,
-      `📱 Phone: ${phone || "N/A"}`,
-      `📝 Subject: ${subject || "N/A"}`,
+      `Name: ${fullName || "N/A"}`,
+      `Email: ${email || "N/A"}`,
+      `Phone: ${phone || "N/A"}`,
+      `Subject: ${subject || "N/A"}`,
       "",
-      "💬 Message:",
+      "Message:",
       message || "N/A",
     ].join("\n");
 

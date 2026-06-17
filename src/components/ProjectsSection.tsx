@@ -12,15 +12,6 @@ if (typeof window !== "undefined") {
 
 const projects = [
   {
-    id: "portfolio",
-    tags: ["SpringBoot", "Flutter"],
-    title: "RIKSA",
-    description: "ACLEDA Bank Plc.'s Mobile Development Competition. Building GenZ's Mobile app with Flutter and SpringBoot.",
-    image: "https://s3.envato.com/files/299342389/01-prev.__large_preview.png",
-    href: "https://github.com/sombath/portfolio",
-    live: "#",
-  },
-  {
     id: "algo-viz",
     tags: ["ASP .NET MVC", "Tailwind", "Jquery", "AJAX"],
     title: "Cinema Slop",
@@ -67,40 +58,26 @@ export default function ProjectsSection() {
     const track = trackRef.current;
     if (!wrapper || !track) return;
 
-    const getScrollAmount = () => {
-      const val = track.scrollWidth - wrapper.clientWidth;
-      return val > 0 ? val : 0;
-    };
+    const ctx = gsap.context(() => {
+      const scrollAmount = () => track.scrollWidth - wrapper.clientWidth;
+      if (scrollAmount() <= 0) return;
 
-    const getEndDistance = () => {
-      const scroll = getScrollAmount();
-      const min = window.innerHeight * 2;
-      return Math.max(scroll, min);
-    };
+      gsap.to(track, {
+        x: () => -scrollAmount(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: wrapper,
+          start: "top top",
+          end: () => `+=${scrollAmount()}`,
+          pin: true,
+          scrub: 1.5,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    }, wrapper);
 
-    if (getScrollAmount() <= 0) return;
-
-    const st = ScrollTrigger.create({
-      trigger: wrapper,
-      start: "top top",
-      end: () => `+=${getEndDistance()}`,
-      pin: true,
-      scrub: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        const scrollAmount = getScrollAmount();
-        if (scrollAmount <= 0) {
-          gsap.set(track, { x: 0 });
-          return;
-        }
-        const endDistance = getEndDistance();
-        const horizontalProgress = Math.min(self.progress * endDistance / scrollAmount, 1);
-        gsap.set(track, { x: -horizontalProgress * scrollAmount });
-      },
-    });
-
-    return () => { st.kill(); };
+    return () => ctx.revert();
   }, [isMobile]);
 
   if (isMobile) {

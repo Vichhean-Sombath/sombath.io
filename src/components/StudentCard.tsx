@@ -46,8 +46,7 @@ export default function StudentCard() {
         onMouseLeave={handleMouseLeave}
         className="student-card"
         style={{
-          width: "360px",
-          maxWidth: "100%",
+          width: "min(360px, 90vw)",
           aspectRatio: "3 / 4",
           borderRadius: "18px",
           border: "1px solid rgba(255,255,255,0.06)",

@@ -5,8 +5,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MotionText from "./MotionText";
 import CornerDecorations from "./CornerDecorations";
-import SpecSection from "./SpecSection";
-import StudyJourney from "./StudyJourney";
 import { useContact } from "./ContactContext";
 
 if (typeof window !== "undefined") {
@@ -23,7 +21,7 @@ const journeyItems = [
   { year: "Present", title: "Full-stack Engineer", description: "Expanding beyond the stack - exploring Web Security, System Design & Architecture, and AI Prompt Engineering to build systems that are not just functional, but thoughtful and resilient." },
 ];
 
-const tags = ["FULL-STACK", "SYSTEMS", "ALGORITHMS", "AI/ML", "OPEN SOURCE"];
+const tags = ["WEB APPLICATION", "SYSTEMS", "MOCKUP DESIGN"];
 
 export default function AboutJourneySection() {
   const [isMobile, setIsMobile] = useState(false);
@@ -64,15 +62,6 @@ export default function AboutJourneySection() {
     return () => { st.kill(); };
   }, [isMobile]);
 
-  if (isMobile) {
-    return (
-      <>
-        <SpecSection />
-        <StudyJourney />
-      </>
-    );
-  }
-
   return (
     <div ref={wrapperRef} className="about-journey-wrapper">
       <div ref={trackRef} className="about-journey-track">
@@ -106,25 +95,25 @@ export default function AboutJourneySection() {
                 </button>
               </MotionText>
               <MotionText as="li" delay={400}>
-                <a href="https://github.com/sombath" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                <a href="https://github.com/rezio23" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                   <CornerDecorations />
                   <span>GITHUB</span>
                 </a>
               </MotionText>
               <MotionText as="li" delay={500}>
-                <a href="#" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                <a href="https://www.linkedin.com/in/v-sombath-23ps/" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                   <CornerDecorations />
                   <span>LinkedIn</span>
                 </a>
               </MotionText>
               <MotionText as="li" delay={600}>
-                <a href="mailto:hello@sombath.io" className="btn-corners relative">
+                <a href="vichheansombath@gmail.com" className="btn-corners relative">
                   <CornerDecorations />
                   <span>Email</span>
                 </a>
               </MotionText>
               <MotionText as="li" delay={700}>
-                <a href="#" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                <a href="https://x.com/rezio_23" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                   <CornerDecorations />
                   <span>X</span>
                 </a>
@@ -153,6 +142,18 @@ export default function AboutJourneySection() {
                   <a href="https://verify.gov.kh/verify/aFniUn9MuSXdD7FNjYrlz?key=1d2a32e096875d26e765371b89b868899945370a577e6a63e3f3f23db62e659c" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                     <CornerDecorations />
                     <span>B9Y1 Outstanding</span>
+                  </a>
+                </MotionText>
+                <MotionText delay={600}>
+                  <a href="#" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                    <CornerDecorations />
+                    <span>Web Frontend</span>
+                  </a>
+                </MotionText>
+                <MotionText delay={600}>
+                  <a href="#" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                    <CornerDecorations />
+                    <span>Web Backend</span>
                   </a>
                 </MotionText>
               </div>
