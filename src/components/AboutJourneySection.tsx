@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useLayoutEffect } from "react";
 import { gsap } from "gsap";
@@ -100,6 +100,12 @@ export default function AboutJourneySection() {
                 <a href="https://www.linkedin.com/in/v-sombath-23ps/" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                   <CornerDecorations />
                   <span>LinkedIn</span>
+                </a>
+              </MotionText>
+              <MotionText as="li" delay={500}>
+                <a href="https://www.instagram.com/rezio_23/" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                  <CornerDecorations />
+                  <span>Instagram</span>
                 </a>
               </MotionText>
               <MotionText as="li" delay={600}>
