@@ -25,7 +25,7 @@ const tags = ["WEB APPLICATION", "SYSTEMS", "MOCKUP DESIGN"];
 
 export default function AboutJourneySection() {
   const [isMobile, setIsMobile] = useState(false);
-  const { openContact, closeContact, isOpen } = useContact();
+  const { openContact } = useContact();
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -51,8 +51,7 @@ export default function AboutJourneySection() {
       start: "top top",
       end: () => `+=${maxScroll * 1.5}`,
       pin: true,
-      scrub: 1.2,
-      anticipatePin: 1,
+      scrub: 0.1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         gsap.set(track, { x: -self.progress * maxScroll });

@@ -4,7 +4,6 @@ import Loader from "@/components/Loader";
 import CustomCursor from "@/components/CustomCursor";
 import NoiseOverlay from "@/components/NoiseOverlay";
 import VideoBackground from "@/components/VideoBackground";
-import WebGLScene from "@/components/WebGLScene";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FrameScreen from "@/components/FrameScreen";
@@ -30,7 +29,6 @@ export default function Home() {
       <Loader />
       <CustomCursor />
       <NoiseOverlay />
-      <WebGLScene />
       <VideoBackground />
       <Header />
       <ProgressIndicator />

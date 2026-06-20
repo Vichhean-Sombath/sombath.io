@@ -90,9 +90,9 @@ html.boot-loading body > :not(.loader) {
   transform: translate(-50%, -50%);
 }
 
-.loaderContent svg {
+.loaderContent img {
   display: block;
-  width: 30px;
+  width: 64px;
   height: auto;
 }
 
@@ -658,6 +658,50 @@ p {
   font-size: 9px;
   color: rgba(255,255,255,0.3);
   margin-left: 8px;
+}
+
+.student-card-wrap {
+  perspective: 1000px;
+  display: inline-block;
+}
+
+.student-card {
+  --rotateX: 0deg;
+  --rotateY: 0deg;
+  --glowX: 50%;
+  --glowY: 50%;
+
+  position: relative;
+  width: min(360px, 90vw);
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow:
+    0 32px 64px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rotateX)) rotateY(var(--rotateY));
+  transition: transform 0.15s ease-out;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.student-card-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--glowX) var(--glowY), rgba(255,255,255,0.10) 0%, transparent 55%);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.student-card-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  pointer-events: none;
 }
 
 /* WebGL Scene */

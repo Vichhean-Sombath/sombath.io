@@ -29,9 +29,7 @@ export default function Loader() {
   return (
     <div className="loader">
       <div className="loaderContent" id="loadingContent">
-        <svg width="49" height="35" viewBox="0 0 49 35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M14 7V35L0 28V0L14 7ZM31.5 7V35L17.5 28V0L31.5 7ZM49 7V35L35 28V0L49 7Z" fill="white"/>
-        </svg>
+        <img src="/logo.svg" alt="" width="64" height="64" style={{ display: "block" }} aria-hidden="true" />
         <div className="loadline">
           <div className="loading-bar" style={{ width: `${Math.min(progress, 100)}%` }} />
         </div>

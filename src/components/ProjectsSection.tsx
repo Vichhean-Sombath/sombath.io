@@ -70,8 +70,7 @@ export default function ProjectsSection() {
           start: "top top",
           end: () => `+=${scrollAmount() * 1.5}`,
           pin: true,
-          scrub: 2.5,
-          anticipatePin: 1,
+          scrub: 0.1,
           invalidateOnRefresh: true,
         },
       });
