@@ -13,6 +13,7 @@ interface MyProject {
   href: string;
   live?: string;
   image: string;
+  banner?: string;
   video?: string;
 }
 
@@ -25,7 +26,8 @@ const myProjects: MyProject[] = [
     description: "This project was built as a final exam project for a Database (Oracle) course.",
     href: "https://github.com/rezio23/CineS.git",
     live: "https://github.com/rezio23/CineS.git",
-    image: "/projects/algo-viz.svg",
+    image: "/cines.webp",
+    banner: "/cinesMain.webp",
   },
   {
     id: "jakra",
@@ -35,7 +37,8 @@ const myProjects: MyProject[] = [
     description: "My first completed frontend Website with HTML5, CSS3, and Vanilla JavaScript. Jakra is designed to provide students with a seamless online education experience, featuring a sophisticated UI that honors the Khmer language and culture while maintaining modern web standards.",
     href: "https://github.com/rezio23/jakraelearning.git",
     live: "https://jakraelearning.vercel.app/",
-    image: "/projects/algo-viz.svg",
+    image: "/jakra.webp",
+    banner: "/jakraMain.webp"
   },
   {
     id: "varman",
@@ -45,7 +48,8 @@ const myProjects: MyProject[] = [
     description: "My first complete frontend project and my first step into web development. It is a static tourism website built entirely with HTML and CSS, created to explore the fundamentals of building web pages and styling them from scratch.",
     href: "https://github.com/rezio23/JakraTourism.git",
     live: "https://jakrabybath.vercel.app/",
-    image: "/projects/chat.svg",
+    image: "/varman.webp",
+    banner: "/varmanMain.webp"
   },
 ];
 
@@ -207,7 +211,7 @@ export default function MyProjects() {
           <div className="project-hover-left" onClick={(e) => e.stopPropagation()}>
             <div
               className="project-hover-image"
-              style={{ backgroundImage: `url(${activeProject.image})` }}
+              style={{ backgroundImage: `url(${activeProject.banner || activeProject.image})` }}
             />
             <div className="project-hover-image-overlay" />
             <div className="project-hover-left-content">

@@ -33,7 +33,7 @@ export default function Header() {
     <header className="header">
       <div className="logoBlock">
         <svg viewBox="0 0 168 14" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ height: "14px", width: "auto", maxWidth: "100%" }}>
-          <text x="0" y="12" fill="white" fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="500" letterSpacing="2">VICHHEAN SOMBATH</text>
+          <text x="0" y="12" fill="white" fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="500" letterSpacing="2">SOMBATH.IO</text>
         </svg>
       </div>
 

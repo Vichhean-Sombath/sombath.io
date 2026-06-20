@@ -139,7 +139,7 @@ export default function AboutJourneySection() {
                   </a>
                 </MotionText>
                 <MotionText delay={600}>
-                  <a href="https://verify.gov.kh/verify/aFniUn9MuSXdD7FNjYrlz?key=1d2a32e096875d26e765371b89b868899945370a577e6a63e3f3f23db62e659c" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                  <a href="/outstanding.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                     <CornerDecorations />
                     <span>B9Y1 Outstanding</span>
                   </a>
@@ -169,13 +169,13 @@ export default function AboutJourneySection() {
                   </a>
                 </MotionText>
                 <MotionText delay={900}>
-                  <a href="/experience2.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                  <a href="/songkran.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                     <CornerDecorations />
                     <span>AUB KNY</span>
                   </a>
                 </MotionText>
                 <MotionText delay={1000}>
-                  <a href="/experience3.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
+                  <a href="/wise.pdf" target="_blank" rel="noopener noreferrer" className="btn-corners relative">
                     <CornerDecorations />
                     <span>WISE</span>
                   </a>
