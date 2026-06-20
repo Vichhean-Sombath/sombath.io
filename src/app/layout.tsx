@@ -2,10 +2,13 @@
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Sombath - Computer Science Student and Developer",
+  title: "Sombath.io",
   description: "Computer Science student focused on full-stack development, systems engineering, algorithms, and machine learning. Available for internships and collaboration.",
+  icons: {
+    icon: "/logo.svg",
+  },
   openGraph: {
-    title: "Sombath - Computer Science Student and Developer",
+    title: "Sombath.io",
     description: "Computer Science student focused on full-stack development, systems engineering, algorithms, and machine learning.",
     url: "https://sombath.io",
   },
