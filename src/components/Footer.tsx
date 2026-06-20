@@ -1,16 +1,13 @@
-﻿"use client";
+"use client";
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div style={{ display: "flex", alignItems: "flex-end", gap: "24px" }}>
-        <div className="quote" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <img src="/logo.svg" alt="" style={{ width: "40px", height: "40px", display: "block" }} />
-          <p className="small" style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)", maxWidth: "200px", lineHeight: 1.5 }}>
-            © 2026<br />Sombath.io
-          </p>
-        </div>
-
+    <footer className="footer flex-col sm:flex-row items-start sm:items-end gap-4 sm:gap-0">
+      <div className="flex items-center gap-3">
+        <img src="/logo.svg" alt="" className="block" style={{ width: "40px", height: "40px" }} />
+        <p className="small" style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>
+          © 2026<br />Sombath.io
+        </p>
       </div>
 
       <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "11px", color: "rgba(255,255,255,0.5)", letterSpacing: "1px" }}>

@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { useRef, useLayoutEffect, useState, useEffect } from "react";
+import { useRef, useLayoutEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MotionText from "./MotionText";
@@ -33,7 +33,7 @@ const projects = [
     id: "chat-app",
     tags: ["React", "Node", "Tailwind", "GSAP"],
     title: "Bacii-Educator",
-    description: "High-performance chat server written in\u00a0Go with\u00a0WebSocket support, Redis pub/sub, and\u00a0horizontal scaling capabilities.",
+    description: "High-performance chat server written in Go with WebSocket support, Redis pub/sub, and horizontal scaling capabilities.",
     image: "https://elements-resized.envatousercontent.com/elements-cover-images/10042c6b-bec5-4596-a687-53f05463eba5?w=433&cf_fit=scale-down&q=85&format=auto&s=ea7756d743f40fe6a60cf504d5f6742fcaf073f435f0f647c4f061d105bd7d85",
     href: "/on-progress?project=Bacii-Educator",
     live: "/on-progress?project=Bacii-Educator",
@@ -41,67 +41,44 @@ const projects = [
 ];
 
 export default function ProjectsSection() {
-  const [isMobile, setIsMobile] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth <= 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
   useLayoutEffect(() => {
-    if (isMobile) return;
     const wrapper = wrapperRef.current;
     const track = trackRef.current;
     if (!wrapper || !track) return;
 
     const ctx = gsap.context(() => {
-      const scrollAmount = () => track.scrollWidth - wrapper.clientWidth;
-      if (scrollAmount() <= 0) return;
+      ScrollTrigger.matchMedia({
+        "(min-width: 921px)": function () {
+          const scrollAmount = () => track.scrollWidth - wrapper.clientWidth;
+          if (scrollAmount() <= 0) return;
 
-      gsap.to(track, {
-        x: () => -scrollAmount(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrapper,
-          start: "top top",
-          end: () => `+=${scrollAmount() * 1.5}`,
-          pin: true,
-          scrub: 0.1,
-          invalidateOnRefresh: true,
+          gsap.to(track, {
+            x: () => -scrollAmount(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrapper,
+              start: "top top",
+              end: () => `+=${scrollAmount() * 1.5}`,
+              pin: true,
+              scrub: 0.1,
+              invalidateOnRefresh: true,
+            },
+          });
         },
       });
     }, wrapper);
 
     return () => ctx.revert();
-  }, [isMobile]);
-
-  if (isMobile) {
-    return (
-      <div id="projects" className="section">
-        <div className="container">
-          <MotionText as="h2" className="text-xs font-mono text-text-secondary tracking-widest uppercase mb-12">
-            Selected Projects
-          </MotionText>
-
-          <div style={{ display: "grid", gap: "60px" }}>
-            {projects.map((project) => (
-              <ProjectCard key={project.id} {...project} />
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  }, []);
 
   return (
     <div id="projects" className="projects-horizontal-wrapper" ref={wrapperRef}>
-      <div className="container" style={{ maxWidth: "100%", padding: "20px 0 20px 80px" }}>
+      <div className="projects-header">
         <MotionText as="h2" className="text-xs font-mono text-text-secondary tracking-widest uppercase mb-12">
-          Top Projects
+          Selected Projects
         </MotionText>
       </div>
 
@@ -112,7 +89,13 @@ export default function ProjectsSection() {
           </div>
         ))}
       </div>
+
+      <div className="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M6 1v10M6 11L1 6M6 11l5-5" stroke="currentColor" strokeWidth="1" />
+        </svg>
+      </div>
     </div>
   );
 }
-

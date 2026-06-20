@@ -61,7 +61,7 @@ export default function HeroSection() {
                 marginTop: "2px",
               }}
             />
-            <MotionText as="h1" className="text-3xl md:text-5xl font-normal">
+            <MotionText as="h1" className="text-3xl md:text-5xl font-normal whitespace-nowrap">
               <b>VICHHEAN SOMBATH</b>
             </MotionText>
           </div>

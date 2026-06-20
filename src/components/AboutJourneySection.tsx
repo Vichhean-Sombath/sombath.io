@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { useRef, useLayoutEffect, useState, useEffect } from "react";
+import { useRef, useLayoutEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MotionText from "./MotionText";
@@ -24,42 +24,39 @@ const journeyItems = [
 const tags = ["WEB APPLICATION", "SYSTEMS", "MOCKUP DESIGN"];
 
 export default function AboutJourneySection() {
-  const [isMobile, setIsMobile] = useState(false);
   const { openContact } = useContact();
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth <= 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
   useLayoutEffect(() => {
-    if (isMobile) return;
     const wrapper = wrapperRef.current;
     const track = trackRef.current;
     if (!wrapper || !track) return;
 
-    const maxScroll = track.scrollWidth - window.innerWidth;
-    if (maxScroll <= 0) return;
+    const ctx = gsap.context(() => {
+      ScrollTrigger.matchMedia({
+        "(min-width: 921px)": function () {
+          const maxScroll = track.scrollWidth - window.innerWidth;
+          if (maxScroll <= 0) return;
 
-    const st = ScrollTrigger.create({
-      trigger: wrapper,
-      start: "top top",
-      end: () => `+=${maxScroll * 1.5}`,
-      pin: true,
-      scrub: 0.1,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        gsap.set(track, { x: -self.progress * maxScroll });
-      },
-    });
+          ScrollTrigger.create({
+            trigger: wrapper,
+            start: "top top",
+            end: () => `+=${maxScroll * 1.5}`,
+            pin: true,
+            scrub: 0.1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              gsap.set(track, { x: -self.progress * maxScroll });
+            },
+          });
+        },
+      });
+    }, wrapper);
 
-    return () => { st.kill(); };
-  }, [isMobile]);
+    return () => { ctx.revert(); };
+  }, []);
 
   return (
     <div ref={wrapperRef} className="about-journey-wrapper">
@@ -196,7 +193,7 @@ export default function AboutJourneySection() {
 
           <div className="journey-timeline">
             <div className="journey-line"></div>
-            {journeyItems.map((item, i) => (
+            {journeyItems.map((item) => (
               <div key={item.year} className="journey-item">
                 <div className="journey-year">{item.year}</div>
                 <div className="journey-dot"></div>
@@ -210,6 +207,12 @@ export default function AboutJourneySection() {
         </div>
       </div>
 
+      <div className="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M6 1v10M6 11L1 6M6 11l5-5" stroke="currentColor" strokeWidth="1" />
+        </svg>
+      </div>
     </div>
   );
 }
