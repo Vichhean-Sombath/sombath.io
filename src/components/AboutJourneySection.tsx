@@ -49,9 +49,9 @@ export default function AboutJourneySection() {
     const st = ScrollTrigger.create({
       trigger: wrapper,
       start: "top top",
-      end: () => `+=${maxScroll}`,
+      end: () => `+=${maxScroll * 1.5}`,
       pin: true,
-      scrub: 0.5,
+      scrub: 1.2,
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {

@@ -51,9 +51,16 @@ export default function HeroSection() {
               marginBottom: "24px",
             }}
           >
-            <svg width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 4V20L0 16V0L8 4ZM18 4V20L10 16V0L18 4ZM28 4V20L20 16V0L28 4Z" fill="white" />
-            </svg>
+            <img
+              src="/logo.svg"
+              alt=""
+              style={{
+                height: "clamp(44px, 8vw, 72px)",
+                width: "auto",
+                display: "block",
+                marginTop: "2px",
+              }}
+            />
             <MotionText as="h1" className="text-3xl md:text-5xl font-normal">
               <b>VICHHEAN SOMBATH</b>
             </MotionText>

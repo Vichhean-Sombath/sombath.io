@@ -93,9 +93,10 @@ export default function StudyJourney() {
     const st = ScrollTrigger.create({
       trigger: track,
       start: "top top",
+      end: () => `+=${maxScroll * 1.5}`,
       pin: true,
 
-      scrub: 0.5,
+      scrub: 1.2,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         const p = self.progress;

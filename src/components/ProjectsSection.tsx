@@ -17,8 +17,8 @@ const projects = [
     title: "Cinema Slop",
     description: "A Full-stack web development project for Software Development internship at ACLEDA University of Business.",
     image: "https://cdn.dribbble.com/userupload/16314060/file/original-5145dc0a3df723c0cb40707ff2f07d8e.png?resize=1504x1128&vertical=center",
-    href: "https://github.com/sombath/algo-viz",
-    live: "#",
+    href: "/on-progress?project=Cinema+Slop",
+    live: "/on-progress?project=Cinema+Slop",
   },
   {
     id: "ml-api",
@@ -35,8 +35,8 @@ const projects = [
     title: "Bacii-Educator",
     description: "High-performance chat server written in\u00a0Go with\u00a0WebSocket support, Redis pub/sub, and\u00a0horizontal scaling capabilities.",
     image: "https://elements-resized.envatousercontent.com/elements-cover-images/10042c6b-bec5-4596-a687-53f05463eba5?w=433&cf_fit=scale-down&q=85&format=auto&s=ea7756d743f40fe6a60cf504d5f6742fcaf073f435f0f647c4f061d105bd7d85",
-    href: "https://github.com/sombath/chat-backend",
-    live: "#",
+    href: "/on-progress?project=Bacii-Educator",
+    live: "/on-progress?project=Bacii-Educator",
   },
 ];
 
@@ -68,9 +68,9 @@ export default function ProjectsSection() {
         scrollTrigger: {
           trigger: wrapper,
           start: "top top",
-          end: () => `+=${scrollAmount()}`,
+          end: () => `+=${scrollAmount() * 1.5}`,
           pin: true,
-          scrub: 1.5,
+          scrub: 2.5,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },

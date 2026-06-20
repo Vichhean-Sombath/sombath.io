@@ -14,7 +14,7 @@ const sideProjects = [
     title: "Bacii-Educator",
     description: "Interactive educational platform with smooth animations and modern UI for enhanced learning experiences.",
     soon: false,
-    href: "https://github.com/sombath/bacii-educator",
+    href: "/on-progress?project=Bacii-Educator",
   },
   {
     title: "ESHub",
@@ -37,9 +37,7 @@ export default function SideProjects() {
             <MotionText key={project.title} as="li" delay={i * 100}>
               <div style={{ display: "flex", alignItems: "flex-start", gap: "16px" }}>
                 <div style={{ flexShrink: 0, marginTop: "2px" }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
-                    <path d="M8 4V20L0 16V0L8 4ZM18 4V20L10 16V0L18 4ZM28 4V20L20 16V0L28 4Z" fill="white" />
-                  </svg>
+                  <img src="/logo.svg" alt="" width="28" height="28" style={{ display: "block" }} />
                 </div>
                 <div>
                   <h4 className="text-base font-normal mb-2">

@@ -31,10 +31,8 @@ export default function Header() {
 
   return (
     <header className="header">
-      <div className="logoBlock">
-        <svg viewBox="0 0 168 14" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ height: "14px", width: "auto", maxWidth: "100%" }}>
-          <text x="0" y="12" fill="white" fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="500" letterSpacing="2">SOMBATH.IO</text>
-        </svg>
+      <div className="logoBlock" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "14px", fontWeight: 500, letterSpacing: "2px", color: "white" }}>
+        SOMBATH.IO
       </div>
 
       <nav className="hidden md:flex items-center gap-6">
@@ -46,12 +44,6 @@ export default function Header() {
             </svg>
           </a>
         ))}
-        <button type="button" onClick={openContact} className="link-item">
-          <span>Contact</span>
-          <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
-            <path d="M4 0H0L4 4V0Z" fill="white" />
-          </svg>
-        </button>
       </nav>
 
       <button
