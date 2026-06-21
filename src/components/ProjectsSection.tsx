@@ -5,40 +5,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MotionText from "./MotionText";
 import ProjectCard from "./ProjectCard";
+import { selectedProjects as projects } from "@/data/home";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const projects = [
-  {
-    id: "algo-viz",
-    tags: ["ASP .NET MVC", "Tailwind", "Jquery", "AJAX"],
-    title: "Cinema Slop",
-    description: "A Full-stack web development project for Software Development internship at ACLEDA University of Business.",
-    image: "https://cdn.dribbble.com/userupload/16314060/file/original-5145dc0a3df723c0cb40707ff2f07d8e.png?resize=1504x1128&vertical=center",
-    href: "/on-progress?project=Cinema+Slop",
-    live: "/on-progress?project=Cinema+Slop",
-  },
-  {
-    id: "ml-api",
-    tags: ["Laravel", "jQuery", "AJAX", "Tailwind"],
-    title: "The DS",
-    description: "A full-featured e-commerce web application for The DS, a premium multi-brand clothing store based in Phnom Penh, Cambodia. Built with Laravel 11, it offers a complete shopping experience with an AI-powered customer support chatbot, Bakong KHQR payment integration, Telegram order notifications, a custom admin dashboard, and a promotions engine.",
-    image: "/theds.webp",
-    href: "https://github.com/rezio23/TheDS-Store.git",
-    live: "#",
-  },
-  {
-    id: "chat-app",
-    tags: ["React", "Node", "Tailwind", "GSAP"],
-    title: "Bacii-Educator",
-    description: "High-performance chat server written in Go with WebSocket support, Redis pub/sub, and horizontal scaling capabilities.",
-    image: "https://elements-resized.envatousercontent.com/elements-cover-images/10042c6b-bec5-4596-a687-53f05463eba5?w=433&cf_fit=scale-down&q=85&format=auto&s=ea7756d743f40fe6a60cf504d5f6742fcaf073f435f0f647c4f061d105bd7d85",
-    href: "/on-progress?project=Bacii-Educator",
-    live: "/on-progress?project=Bacii-Educator",
-  },
-];
 
 export default function ProjectsSection() {
   const wrapperRef = useRef<HTMLDivElement>(null);

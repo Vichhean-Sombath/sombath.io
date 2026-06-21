@@ -4,6 +4,7 @@ import MotionText from "./MotionText";
 import CornerDecorations from "./CornerDecorations";
 import StudentCard from "./StudentCard";
 import { useContact } from "./ContactContext";
+import { hero, site } from "@/data/home";
 
 export default function HeroSection() {
   const { openContact } = useContact();
@@ -52,7 +53,7 @@ export default function HeroSection() {
             }}
           >
             <img
-              src="/logo.svg"
+              src={site.logo}
               alt=""
               style={{
                 height: "clamp(44px, 8vw, 72px)",
@@ -62,7 +63,7 @@ export default function HeroSection() {
               }}
             />
             <MotionText as="h1" className="text-3xl md:text-5xl font-normal whitespace-nowrap">
-              <b>VICHHEAN SOMBATH</b>
+              <b>{hero.name}</b>
             </MotionText>
           </div>
 
@@ -71,13 +72,13 @@ export default function HeroSection() {
             className="text-sm md:text-base text-text-secondary leading-relaxed mb-8"
             delay={150}
           >
-            I build full-stack web applications and distributed systems that solve real-world problems from the first database query to the last pixel on screen.
+            {hero.tagline}
           </MotionText>
 
           <MotionText delay={300}>
             <button type="button" onClick={openContact} className="btn-corners relative">
               <CornerDecorations />
-              <span>GET IN TOUCH</span>
+              <span>{hero.cta}</span>
             </button>
           </MotionText>
         </div>

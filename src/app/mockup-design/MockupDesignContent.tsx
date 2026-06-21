@@ -15,17 +15,11 @@ import MockupDetailModal from "@/components/MockupDetailModal";
 import { ContactProvider } from "@/components/ContactContext";
 import ContactModal from "@/components/ContactModal";
 import { useContact } from "@/components/ContactContext";
-import { MockupItem, myProjects, clientProjects } from "./data";
+import { MockupItem, myProjects, clientProjects, mockupNavLinks } from "@/data/mockup";
 import MockupHero from "./MockupHero";
 
 function MockupHeader() {
-  const links = [
-    { label: "Personal Project", href: "#personal-design" },
-    { label: "Client Project", href: "#client-design" },
-    { label: "Contact for Design", href: "https://t.me/vichhean_som_bath" },
-    { label: "Back home", href: "/" },
-  ];
-  return <Header links={links} />;
+  return <Header links={mockupNavLinks} />;
 }
 
 function ContactModalConsumer() {

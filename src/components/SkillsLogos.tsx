@@ -1,20 +1,7 @@
 "use client";
 
 import MotionText from "./MotionText";
-
-const skills = [
-  { name: "TypeScript", width: 120 },
-  { name: "React", width: 80 },
-  { name: "Node", width: 40 },
-  { name: "ASP .NET", width: 70 },
-  { name: "Laravel", width: 80 },
-  { name: "Next.js", width: 90 },
-  { name: "PostgreSQL", width: 110 },
-  { name: "Oracle", width: 110 },
-  { name: "Docker", width: 80 },
-  { name: "Java", width: 80 },
-  { name: "Flutter", width: 80 },
-];
+import { skills } from "@/data/home";
 
 export default function SkillsLogos() {
   return (

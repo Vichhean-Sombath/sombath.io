@@ -3,7 +3,7 @@
 import Image from "next/image";
 import MotionText from "@/components/MotionText";
 import CornerDecorations from "@/components/CornerDecorations";
-import { myProjects, clientProjects } from "./data";
+import { mockupHero, myProjects, clientProjects } from "@/data/mockup";
 
 export default function MockupHero() {
   const totalProjects = myProjects.length + clientProjects.length;
@@ -13,24 +13,24 @@ export default function MockupHero() {
       <div className="mockup-hero-grid">
         <div className="mockup-hero-text">
           <MotionText as="p" className="mockup-hero-label">
-            Mockup Design · {totalProjects} projects
+            {mockupHero.labelTemplate.replace("{count}", String(totalProjects))}
           </MotionText>
 
           <MotionText as="h1" className="mockup-hero-title" delay={100}>
-            Jersey Design
+            {mockupHero.title}
           </MotionText>
 
           <MotionText as="p" className="mockup-hero-desc" delay={200}>
-            Designed for gamers and athletes, this jersey blends modern esports fashion with the timeless beauty of Khmer traditional design. Featuring contemporary cuts, dynamic graphics, and culturally inspired patterns, it symbolizes the connection between the future of gaming and Cambodia's proud heritage.
+            {mockupHero.description}
           </MotionText>
 
           <MotionText delay={300}>
             <a
-              href="#personal-design"
+              href={mockupHero.cta.href}
               className="btn-corners relative mockup-hero-cta"
             >
               <CornerDecorations />
-              <span>Browse work</span>
+              <span>{mockupHero.cta.label}</span>
             </a>
           </MotionText>
         </div>
@@ -38,8 +38,8 @@ export default function MockupHero() {
         <MotionText delay={200}>
           <figure className="mockup-hero-display">
             <Image
-              src="/design/mainPosterMockup.webp"
-              alt="2025 Jersey Collection — The Full Lineup"
+              src={mockupHero.display.image}
+              alt={mockupHero.display.alt}
               fill
               sizes="(max-width: 900px) 92vw, 55vw"
               priority
@@ -47,8 +47,8 @@ export default function MockupHero() {
             />
             <CornerDecorations />
             <figcaption className="mockup-hero-display-label">
-              <span className="mockup-hero-display-tag">2025 Jersey Collection</span>
-              <span className="mockup-hero-display-title">The Full Lineup</span>
+              <span className="mockup-hero-display-tag">{mockupHero.display.tag}</span>
+              <span className="mockup-hero-display-title">{mockupHero.display.title}</span>
             </figcaption>
           </figure>
         </MotionText>

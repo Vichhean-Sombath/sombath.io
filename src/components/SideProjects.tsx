@@ -2,27 +2,7 @@
 
 import MotionText from "./MotionText";
 import CornerDecorations from "./CornerDecorations";
-
-const sideProjects = [
-  {
-    title: "The DS",
-    description: "E-commerce platform for The DS clothing store with AI chatbot, Bakong KHQR payments, and Telegram notifications.",
-    soon: false,
-    href: "https://github.com/rezio23/TheDS-Store.git",
-  },
-  {
-    title: "Bacii-Educator",
-    description: "Interactive educational platform with smooth animations and modern UI for enhanced learning experiences.",
-    soon: false,
-    href: "/on-progress?project=Bacii-Educator",
-  },
-  {
-    title: "ESHub",
-    description: "An AI-powered Android study companion built as a final project for CS 218 - Mobile Development for Android. The app helps students learn English, Khmer, and Chinese grammar, generate practice quizzes, chat with multiple AI models, translate text, summarize documents, and manage personal study notes.",
-    soon: false,
-    href: "https://github.com/rezio23/EsHub.git",
-  },
-];
+import { sideProjects } from "@/data/home";
 
 export default function SideProjects() {
   return (

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import { hero } from "@/data/home";
 
 export default function StudentCard() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -41,7 +42,7 @@ export default function StudentCard() {
         className="student-card"
       >
         <Image
-          src="/pfp.jpg"
+          src={hero.profileImage}
           alt="Profile"
           fill
           sizes="360px"

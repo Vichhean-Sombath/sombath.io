@@ -17,6 +17,7 @@ import SkillsLogos from "@/components/SkillsLogos";
 import { ContactProvider } from "@/components/ContactContext";
 import ContactModal from "@/components/ContactModal";
 import { useContact } from "@/components/ContactContext";
+import { navLinks } from "@/data/home";
 
 function ContactModalConsumer() {
   const { isOpen, closeContact } = useContact();
@@ -30,7 +31,7 @@ export default function Home() {
       <CustomCursor />
       <NoiseOverlay />
       <VideoBackground />
-      <Header />
+      <Header links={navLinks} />
       <ProgressIndicator />
 
       <FrameScreen>

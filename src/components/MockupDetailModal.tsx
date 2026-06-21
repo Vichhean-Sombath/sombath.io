@@ -1,6 +1,6 @@
 "use client";
 
-import { MockupItem } from "@/app/mockup-design/data";
+import { MockupItem } from "@/data/mockup";
 
 interface MockupDetailModalProps {
   item: MockupItem | null;

@@ -3,55 +3,7 @@
 import { useState, useCallback, useEffect } from "react";
 import MotionText from "./MotionText";
 import CornerDecorations from "./CornerDecorations";
-
-interface MyProject {
-  id: string;
-  name: string;
-  categories: string[];
-  techstack: string[];
-  description: string;
-  href: string;
-  live?: string;
-  image: string;
-  banner?: string;
-  video?: string;
-}
-
-const myProjects: MyProject[] = [
-  {
-    id: "cines",
-    name: "CineS",
-    categories: ["Web App", "Entertain"],
-    techstack: ["Node.js", "React", "Oracle"],
-    description: "This project was built as a final exam project for a Database (Oracle) course.",
-    href: "https://github.com/rezio23/CineS.git",
-    live: "https://github.com/rezio23/CineS.git",
-    image: "/cines.webp",
-    banner: "/cinesMain.webp",
-  },
-  {
-    id: "jakra",
-    name: "JakraE-Learning",
-    categories: ["First Website", "Education"],
-    techstack: ["HTML", "CSS", "JavaScript", "jQuery"],
-    description: "My first completed frontend Website with HTML5, CSS3, and Vanilla JavaScript. Jakra is designed to provide students with a seamless online education experience, featuring a sophisticated UI that honors the Khmer language and culture while maintaining modern web standards.",
-    href: "https://github.com/rezio23/jakraelearning.git",
-    live: "https://jakraelearning.vercel.app/",
-    image: "/jakra.webp",
-    banner: "/jakraMain.webp"
-  },
-  {
-    id: "varman",
-    name: "VarmanTourism",
-    categories: ["First Project"],
-    techstack: ["HTML", "CSS"],
-    description: "My first complete frontend project and my first step into web development. It is a static tourism website built entirely with HTML and CSS, created to explore the fundamentals of building web pages and styling them from scratch.",
-    href: "https://github.com/rezio23/JakraTourism.git",
-    live: "https://jakrabybath.vercel.app/",
-    image: "/varman.webp",
-    banner: "/varmanMain.webp"
-  },
-];
+import { myProjects, type MyProject } from "@/data/home";
 
 export default function MyProjects() {
   const [activeProject, setActiveProject] = useState<MyProject | null>(null);
