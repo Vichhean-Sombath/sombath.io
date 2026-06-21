@@ -18,6 +18,15 @@ import ContactModal from "@/components/ContactModal";
 import { useContact } from "@/components/ContactContext";
 import { MockupItem, myProjects, clientProjects } from "./data";
 
+function MockupHeader() {
+  const links = [
+    { label: "Personal Project", href: "#personal-design" },
+    { label: "Client Project", href: "#client-design" },
+    { label: "Contact for Design", href: "https://t.me/vichhean_som_bath" },
+  ];
+  return <Header links={links} />;
+}
+
 function ContactModalConsumer() {
   const { isOpen, closeContact } = useContact();
   return <ContactModal isOpen={isOpen} onClose={closeContact} />;
@@ -153,7 +162,7 @@ export default function MockupDesignContent() {
       <CustomCursor />
       <NoiseOverlay />
       <VideoBackground />
-      <Header />
+      <MockupHeader />
       <ProgressIndicator />
 
       <FrameScreen>

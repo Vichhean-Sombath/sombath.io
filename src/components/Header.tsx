@@ -3,16 +3,23 @@
 import { useState, useEffect } from "react";
 import { useContact } from "./ContactContext";
 
-const links = [
+type LinkItem = {
+  label: string;
+  href?: string;
+  onClick?: () => void;
+};
+
+const defaultLinks: LinkItem[] = [
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Blogs", href: "/blogs" },
   { label: "Mockup Design", href: "/mockup-design" },
 ];
 
-export default function Header() {
+export default function Header({ links }: { links?: LinkItem[] }) {
   const { openContact } = useContact();
   const [menuOpen, setMenuOpen] = useState(false);
+  const activeLinks = links ?? defaultLinks;
 
   const closeMenu = () => setMenuOpen(false);
   const toggleMenu = () => setMenuOpen((prev) => !prev);
@@ -36,14 +43,35 @@ export default function Header() {
       </div>
 
       <nav className="hidden md:flex items-center gap-6">
-        {links.map((link) => (
-          <a key={link.href} href={link.href} className="link-item">
-            <span>{link.label}</span>
-            <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
-              <path d="M4 0H0L4 4V0Z" fill="white" />
-            </svg>
-          </a>
-        ))}
+        {activeLinks.map((link) =>
+          link.onClick ? (
+            <button
+              key={link.label}
+              type="button"
+              onClick={link.onClick}
+              className="link-item"
+            >
+              <span>{link.label}</span>
+              <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
+                <path d="M4 0H0L4 4V0Z" fill="white" />
+              </svg>
+            </button>
+          ) : (
+            <a
+              key={link.href}
+              href={link.href}
+              className="link-item"
+              {...(link.href?.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              <span>{link.label}</span>
+              <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
+                <path d="M4 0H0L4 4V0Z" fill="white" />
+              </svg>
+            </a>
+          )
+        )}
       </nav>
 
       <button
@@ -67,20 +95,46 @@ export default function Header() {
 
       <div className={`mobile-nav ${menuOpen ? "open" : ""}`}>
         <nav className="flex flex-col gap-4" onClick={closeMenu}>
-          {links.map((link) => (
-            <a key={link.href} href={link.href} className="link-item">
-              <span>{link.label}</span>
+          {activeLinks.map((link) =>
+            link.onClick ? (
+              <button
+                key={link.label}
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  link.onClick?.();
+                }}
+                className="link-item self-start"
+              >
+                <span>{link.label}</span>
+                <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
+                  <path d="M4 0H0L4 4V0Z" fill="white" />
+                </svg>
+              </button>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="link-item"
+                {...(link.href?.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                <span>{link.label}</span>
+                <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
+                  <path d="M4 0H0L4 4V0Z" fill="white" />
+                </svg>
+              </a>
+            )
+          )}
+          {!links && (
+            <button type="button" onClick={handleContact} className="link-item self-start">
+              <span>Contact</span>
               <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
                 <path d="M4 0H0L4 4V0Z" fill="white" />
               </svg>
-            </a>
-          ))}
-          <button type="button" onClick={handleContact} className="link-item self-start">
-            <span>Contact</span>
-            <svg width="4" height="4" viewBox="0 0 4 4" fill="none">
-              <path d="M4 0H0L4 4V0Z" fill="white" />
-            </svg>
-          </button>
+            </button>
+          )}
         </nav>
       </div>
     </header>
