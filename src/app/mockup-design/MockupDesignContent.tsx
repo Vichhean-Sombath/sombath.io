@@ -16,6 +16,7 @@ import { ContactProvider } from "@/components/ContactContext";
 import ContactModal from "@/components/ContactModal";
 import { useContact } from "@/components/ContactContext";
 import { MockupItem, myProjects, clientProjects } from "./data";
+import MockupHero from "./MockupHero";
 
 function MockupHeader() {
   const links = [
@@ -49,22 +50,6 @@ function GalleryCard({
           <CornerDecorations />
         </div>
         <div style={{ paddingTop: "8px" }}>
-          <ul
-            style={{
-              display: "flex",
-              gap: "8px",
-              flexWrap: "wrap",
-              marginBottom: "12px",
-              listStyle: "none",
-              padding: 0,
-            }}
-          >
-            {item.tags.map((tag) => (
-              <li key={tag} className="category-tag">
-                {tag}
-              </li>
-            ))}
-          </ul>
           <h3 className="text-base font-normal mb-2" style={{ letterSpacing: "-0.2px" }}>
             {item.title}
           </h3>
@@ -105,7 +90,7 @@ function GallerySection({
   onViewDetail,
 }: {
   label: string;
-  title: string;
+  title?: string;
   items: MockupItem[];
   onViewDetail: (item: MockupItem) => void;
 }) {
@@ -115,9 +100,11 @@ function GallerySection({
         <MotionText as="h2" className="text-xs font-mono text-text-secondary tracking-widest uppercase mb-4">
           {label}
         </MotionText>
-        <MotionText as="h3" className="text-xl md:text-3xl font-normal mb-8" delay={100}>
-          {title}
-        </MotionText>
+        {title && (
+          <MotionText as="h3" className="text-xl md:text-3xl font-normal mb-8" delay={100}>
+            {title}
+          </MotionText>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((item, index) => (
@@ -167,26 +154,11 @@ export default function MockupDesignContent() {
 
       <FrameScreen>
         <main>
-          {/* Page intro */}
-          <section className="section" style={{ paddingBottom: "40px" }}>
-            <div className="container">
-              <MotionText as="h1" className="text-2xl md:text-5xl font-normal mb-6">
-                Mockup Design
-              </MotionText>
-              <MotionText
-                as="p"
-                className="text-sm md:text-lg text-text-secondary leading-relaxed mb-8 max-w-2xl"
-                delay={150}
-              >
-                Selected mockup work — personal projects and client work.
-              </MotionText>
-            </div>
-          </section>
+          <MockupHero />
 
           {/* Personal Design */}
           <GallerySection
             label="Personal Design"
-            title="Personal mockups"
             items={myProjects}
             onViewDetail={openModal}
           />
@@ -194,7 +166,6 @@ export default function MockupDesignContent() {
           {/* Client Design */}
           <GallerySection
             label="Client Design"
-            title="Client work"
             items={clientProjects}
             onViewDetail={openModal}
           />

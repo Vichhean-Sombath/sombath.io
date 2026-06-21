@@ -5,7 +5,6 @@ export interface MockupItem {
   image: string;
   frontImage?: string;
   backImage?: string;
-  tags: string[];
   description?: string;
 }
 
@@ -17,7 +16,6 @@ export const myProjects: MockupItem[] = [
     image: "/design/XaicoPinkPoster.webp",
     frontImage: "/design/XaicoPINKFront.webp",
     backImage: "/design/XaicoPINKBack.webp",
-    tags: ["Mockup"],
     description: "The 2024 Valentine Jersey commemorates XAICO's 2nd Anniversary, celebrating one of the most remarkable years in XAICO's Mobile Legends: Bang Bang (MLBB) journey. Designed to honor the team's achievements, dedication, and growth, this jersey symbolizes the passion and success that defined a memorable chapter in XAICO's history.",
   },
   {
@@ -27,8 +25,7 @@ export const myProjects: MockupItem[] = [
     image: "/design/XaicoBLCREDPoster.webp",
     frontImage: "/design/XaicoBLCRED.front.webp",
     backImage: "/design/XaicoBLCRED.back.webp",
-    tags: ["Mockup"],
-    description: "Personal mockup project.",
+    description: "The XAICO 3rd Anniversary Jersey serves as a tribute to three incredible years of growth, friendship, and competition. It also marks the end of the XAICO Quantum chapter in MLBB—a journey filled with challenges, victories, and memories that will forever remain a part of XAICO's legacy.",
   },
   {
     id: "xaicoviolet",
@@ -37,8 +34,7 @@ export const myProjects: MockupItem[] = [
     image: "/design/XaicoVioletPoster.webp",
     frontImage: "/design/XaicoViolet.front.webp",
     backImage: "/design/XaicoViolet.back.webp",
-    tags: ["Mockup"],
-    description: "Personal mockup project.",
+    description: "The XAICO 3rd Anniversary Jersey serves as a tribute to three incredible years of growth, friendship, and competition. It also marks the end of the XAICO Quantum chapter in MLBB—a journey filled with challenges, victories, and memories that will forever remain a part of XAICO's legacy.",
   },
 ];
 
@@ -50,7 +46,6 @@ export const clientProjects: MockupItem[] = [
     image: "/design/XmanPoster.webp",
     frontImage: "/design/XMAN.front.webp",
     backImage: "/design/XMAN.back.webp",
-    tags: ["Client"],
-    description: "Client mockup project.",
+    description: "The official gaming jersey of XMAN Esports, designed to represent the team's identity, competitive spirit, and commitment to excellence.",
   },
 ];

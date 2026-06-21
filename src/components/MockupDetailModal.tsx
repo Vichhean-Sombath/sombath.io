@@ -46,11 +46,6 @@ export default function MockupDetailModal({ item, isOpen, onClose }: MockupDetai
               <div className="mockup-detail-left-overlay" />
               <div className="mockup-detail-left-content">
                 <h2 className="mockup-detail-left-title">{item.title}</h2>
-                <ul className="mockup-detail-left-tags">
-                  {item.tags.map((tag) => (
-                    <li key={tag} className="category-tag">{tag}</li>
-                  ))}
-                </ul>
               </div>
             </div>
 
@@ -68,13 +63,6 @@ export default function MockupDetailModal({ item, isOpen, onClose }: MockupDetai
               <div className="mockup-detail-right-inner">
                 <h3 className="mockup-detail-label">About</h3>
                 <p className="mockup-detail-description">{item.description || "No description available."}</p>
-
-                <h3 className="mockup-detail-label" style={{ marginTop: "32px" }}>Tags</h3>
-                <div className="mockup-detail-tag-list">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="mockup-detail-tag-item">{tag}</span>
-                  ))}
-                </div>
               </div>
             </div>
           </>
