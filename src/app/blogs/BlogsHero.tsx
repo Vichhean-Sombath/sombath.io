@@ -36,8 +36,8 @@ export default function BlogsHero() {
         <MotionText delay={400}>
           <div className="mockup-hero-display">
             <img
-              src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&auto=format&fit=crop"
-              alt="Desk with laptop and notebook"
+              src="/blog/mainBlog.webp"
+              alt="Main blog banner"
               className="absolute inset-0 w-full h-full object-cover"
             />
             <div className="mockup-hero-display-label">

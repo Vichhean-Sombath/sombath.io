@@ -39,7 +39,7 @@ export default function BlogDetailModal({ post, isOpen, onClose }: BlogDetailMod
         <div className="mockup-detail-left" onClick={(e) => e.stopPropagation()}>
           <div
             className="mockup-detail-left-image"
-            style={{ backgroundImage: `url(${post.image})` }}
+            style={{ backgroundImage: `url(${post.detailBannerImage || post.image})` }}
           />
           <div className="mockup-detail-left-overlay" />
           <div className="mockup-detail-left-content">
@@ -49,11 +49,18 @@ export default function BlogDetailModal({ post, isOpen, onClose }: BlogDetailMod
 
         <div className="mockup-detail-right" onClick={(e) => e.stopPropagation()}>
           <div className="mockup-detail-previews">
-            {post.tags.slice(0, 2).map((tag) => (
-              <div key={tag} className="mockup-detail-preview">
-                <span className="mockup-detail-preview-label">{tag}</span>
+            {post.detailCareerImage && (
+              <div className="mockup-detail-preview">
+                <img src={post.detailCareerImage} alt="Career preview" loading="lazy" />
+                <span className="mockup-detail-preview-label">Career</span>
               </div>
-            ))}
+            )}
+            {post.detailFullstackImage && (
+              <div className="mockup-detail-preview">
+                <img src={post.detailFullstackImage} alt="Full-stack preview" loading="lazy" />
+                <span className="mockup-detail-preview-label">Full-Stack</span>
+              </div>
+            )}
           </div>
           <div className="mockup-detail-right-inner">
             <h3 className="mockup-detail-label">

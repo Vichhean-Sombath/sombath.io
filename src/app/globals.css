@@ -2108,6 +2108,21 @@ p {
   color: rgba(255, 255, 255, 0.75);
 }
 
+.mockup-detail-inline-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  filter: grayscale(0.25) brightness(0.95);
+  transition: filter 0.4s ease;
+}
+
+.mockup-detail-inline-image:hover {
+  filter: grayscale(0) brightness(1);
+}
+
 @media (max-width: 900px) {
   .mockup-detail-overlay {
     flex-direction: column;

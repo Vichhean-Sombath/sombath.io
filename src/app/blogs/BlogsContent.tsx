@@ -45,7 +45,9 @@ function BlogCard({
         </div>
         <div style={{ paddingTop: "8px" }}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="category-tag">{post.category}</span>
+            {post.category.split(",").map((c) => (
+              <span key={c.trim()} className="category-tag">{c.trim()}</span>
+            ))}
             <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "11px", color: "rgba(255,255,255,0.4)" }}>
               {post.date} · {post.readTime}
             </span>
@@ -83,7 +85,10 @@ function BlogCard({
   );
 }
 
-const categories = ["All", ...Array.from(new Set(blogPosts.map((post) => post.category)))];
+const allCategories = Array.from(
+  new Set(blogPosts.flatMap((post) => post.category.split(",").map((c) => c.trim())))
+);
+const categories = ["All", ...allCategories];
 
 export default function BlogsContent() {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
@@ -92,7 +97,9 @@ export default function BlogsContent() {
 
   const filteredPosts = useMemo(() => {
     if (selectedCategory === "All") return blogPosts;
-    return blogPosts.filter((post) => post.category === selectedCategory);
+    return blogPosts.filter((post) =>
+      post.category.split(",").map((c) => c.trim()).includes(selectedCategory)
+    );
   }, [selectedCategory]);
 
   const openModal = useCallback((post: BlogPost) => {
