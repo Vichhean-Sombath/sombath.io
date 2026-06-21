@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import Link from "next/link";
 import Loader from "@/components/Loader";
 import CustomCursor from "@/components/CustomCursor";
 import NoiseOverlay from "@/components/NoiseOverlay";
@@ -23,6 +22,7 @@ function MockupHeader() {
     { label: "Personal Project", href: "#personal-design" },
     { label: "Client Project", href: "#client-design" },
     { label: "Contact for Design", href: "https://t.me/vichhean_som_bath" },
+    { label: "Back home", href: "/" },
   ];
   return <Header links={links} />;
 }
@@ -199,17 +199,6 @@ export default function MockupDesignContent() {
             onViewDetail={openModal}
           />
 
-          {/* Back home */}
-          <section className="section" style={{ paddingTop: "40px", paddingBottom: "120px", textAlign: "center" }}>
-            <div className="container">
-              <MotionText delay={200}>
-                <Link href="/" className="btn-corners relative" style={{ display: "inline-block" }}>
-                  <CornerDecorations />
-                  <span style={{ fontSize: "11px" }}>Back home</span>
-                </Link>
-              </MotionText>
-            </div>
-          </section>
         </main>
       </FrameScreen>
 

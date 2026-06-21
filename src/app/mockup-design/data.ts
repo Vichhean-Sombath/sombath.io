@@ -3,24 +3,40 @@ export interface MockupItem {
   title: string;
   category: "personal" | "client";
   image: string;
+  frontImage?: string;
+  backImage?: string;
   tags: string[];
   description?: string;
 }
 
 export const myProjects: MockupItem[] = [
   {
-    id: "my-1",
-    title: "My Project 1",
+    id: "xaicopink",
+    title: "XAICO Pink Jersey",
     category: "personal",
-    image: "https://placehold.co/800x600/1a1a1a/ffffff?text=My+Project+1",
+    image: "/design/XaicoPinkPoster.webp",
+    frontImage: "/design/XaicoPINKFront.webp",
+    backImage: "/design/XaicoPINKBack.webp",
+    tags: ["Mockup"],
+    description: "The 2024 Valentine Jersey commemorates XAICO's 2nd Anniversary, celebrating one of the most remarkable years in XAICO's Mobile Legends: Bang Bang (MLBB) journey. Designed to honor the team's achievements, dedication, and growth, this jersey symbolizes the passion and success that defined a memorable chapter in XAICO's history.",
+  },
+  {
+    id: "xaicored",
+    title: "XAICO Red Jersey",
+    category: "personal",
+    image: "/design/XaicoBLCREDPoster.webp",
+    frontImage: "/design/XaicoBLCRED.front.webp",
+    backImage: "/design/XaicoBLCRED.back.webp",
     tags: ["Mockup"],
     description: "Personal mockup project.",
   },
   {
-    id: "my-2",
-    title: "My Project 2",
+    id: "xaicoviolet",
+    title: "XAICO Violet Jersey",
     category: "personal",
-    image: "https://placehold.co/800x600/1a1a1a/ffffff?text=My+Project+2",
+    image: "/design/XaicoVioletPoster.webp",
+    frontImage: "/design/XaicoViolet.front.webp",
+    backImage: "/design/XaicoViolet.back.webp",
     tags: ["Mockup"],
     description: "Personal mockup project.",
   },
@@ -28,10 +44,12 @@ export const myProjects: MockupItem[] = [
 
 export const clientProjects: MockupItem[] = [
   {
-    id: "client-1",
-    title: "Client Project",
+    id: "xman",
+    title: "XMAN Gaming Jersey",
     category: "client",
-    image: "https://placehold.co/800x600/111111/D9D9D9?text=Client+Project",
+    image: "/design/XmanPoster.webp",
+    frontImage: "/design/XMAN.front.webp",
+    backImage: "/design/XMAN.back.webp",
     tags: ["Client"],
     description: "Client mockup project.",
   },

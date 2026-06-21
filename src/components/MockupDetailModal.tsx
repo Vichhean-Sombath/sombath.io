@@ -41,7 +41,7 @@ export default function MockupDetailModal({ item, isOpen, onClose }: MockupDetai
             <div className="mockup-detail-left" onClick={(e) => e.stopPropagation()}>
               <div
                 className="mockup-detail-left-image"
-                style={{ backgroundImage: `url(${item.image})` }}
+                style={{ backgroundImage: `url(${item.frontImage || item.image})` }}
               />
               <div className="mockup-detail-left-overlay" />
               <div className="mockup-detail-left-content">
@@ -55,8 +55,15 @@ export default function MockupDetailModal({ item, isOpen, onClose }: MockupDetai
             </div>
 
             <div className="mockup-detail-right" onClick={(e) => e.stopPropagation()}>
-              <div className="mockup-detail-right-image">
-                <img src={item.image} alt={item.title} />
+              <div className="mockup-detail-previews">
+                <div className="mockup-detail-preview">
+                  <img src={item.frontImage || item.image} alt={`${item.title} front`} />
+                  <span className="mockup-detail-preview-label">Front</span>
+                </div>
+                <div className="mockup-detail-preview">
+                  <img src={item.backImage || item.image} alt={`${item.title} back`} />
+                  <span className="mockup-detail-preview-label">Back</span>
+                </div>
               </div>
               <div className="mockup-detail-right-inner">
                 <h3 className="mockup-detail-label">About</h3>
