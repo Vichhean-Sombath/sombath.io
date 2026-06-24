@@ -166,16 +166,27 @@ export const journeyItems: JourneyItem[] = [
 ];
 
 export const selectedProjects: SelectedProject[] = [
+  // {
+  //   id: "algo-viz",
+  //   tags: ["ASP .NET MVC", "Tailwind", "Jquery", "AJAX"],
+  //   title: "Cinema Slop",
+  //   description:
+  //     "A Full-stack web development project for Software Development internship at ACLEDA University of Business.",
+  //   image:
+  //     "https://cdn.dribbble.com/userupload/16314060/file/original-5145dc0a3df723c0cb40707ff2f07d8e.png?resize=1504x1128&vertical=center",
+  //   href: "/on-progress?project=Cinema+Slop",
+  //   live: "/on-progress?project=Cinema+Slop",
+  // },
   {
-    id: "algo-viz",
-    tags: ["ASP .NET MVC", "Tailwind", "Jquery", "AJAX"],
-    title: "Cinema Slop",
+    id: "es-hub",
+    tags: ["Kotlin", "Firebase", "AI"],
+    title: "ES Hub",
     description:
-      "A Full-stack web development project for Software Development internship at ACLEDA University of Business.",
+      "An AI-powered Android study companion built as a final project for CS 218 - Mobile Development for Android. The app helps students learn English, Khmer, and Chinese grammar, generate practice quizzes, chat with multiple AI models, translate text, summarize documents, and manage personal study notes.",
     image:
-      "https://cdn.dribbble.com/userupload/16314060/file/original-5145dc0a3df723c0cb40707ff2f07d8e.png?resize=1504x1128&vertical=center",
-    href: "/on-progress?project=Cinema+Slop",
-    live: "/on-progress?project=Cinema+Slop",
+      "/eshub.webp",
+    href: "https://github.com/rezio23/EsHub.git",
+    live: "https://github.com/rezio23/EsHub.git",
   },
   {
     id: "ml-api",
@@ -187,20 +198,43 @@ export const selectedProjects: SelectedProject[] = [
     href: "https://github.com/rezio23/TheDS-Store.git",
     live: "#",
   },
+  // {
+  //   id: "chat-app",
+  //   tags: ["React", "Node", "Tailwind", "GSAP"],
+  //   title: "Bacii-Educator",
+  //   description:
+  //     "High-performance chat server written in Go with WebSocket support, Redis pub/sub, and horizontal scaling capabilities.",
+  //   image:
+  //     "https://elements-resized.envatousercontent.com/elements-cover-images/10042c6b-bec5-4596-a687-53f05463eba5?w=433&cf_fit=scale-down&q=85&format=auto&s=ea7756d743f40fe6a60cf504d5f6742fcaf073f435f0f647c4f061d105bd7d85",
+  //   href: "/on-progress?project=Bacii-Educator",
+  //   live: "/on-progress?project=Bacii-Educator",
+  // },
   {
-    id: "chat-app",
-    tags: ["React", "Node", "Tailwind", "GSAP"],
-    title: "Bacii-Educator",
+    id: "splash",
+    tags: ["C#", ".NET 10"],
+    title: "Splash Rocket",
     description:
-      "High-performance chat server written in Go with WebSocket support, Redis pub/sub, and horizontal scaling capabilities.",
+      "A lightweight Windows desktop launcher designed to keep your favorite applications organized and accessible from a single workspace. Instead of searching through the Start Menu or cluttered desktop shortcuts, users can quickly launch applications from a clean and customizable tile-based interface.",
     image:
-      "https://elements-resized.envatousercontent.com/elements-cover-images/10042c6b-bec5-4596-a687-53f05463eba5?w=433&cf_fit=scale-down&q=85&format=auto&s=ea7756d743f40fe6a60cf504d5f6742fcaf073f435f0f647c4f061d105bd7d85",
-    href: "/on-progress?project=Bacii-Educator",
-    live: "/on-progress?project=Bacii-Educator",
+      "/splash.webp",
+    href: "https://github.com/rezio23/SplashRocket.git",
+    live: "https://github.com/rezio23/SplashRocket.git",
   },
 ];
 
 export const myProjects: MyProject[] = [
+  {
+    id: "splash",
+    name: "SplashRocket",
+    categories: ["Window Application"],
+    techstack: ["C#"],
+    description:
+      "A lightweight Windows desktop launcher designed to keep your favorite applications organized and accessible from a single workspace. Instead of searching through the Start Menu or cluttered desktop shortcuts, users can quickly launch applications from a clean and customizable tile-based interface.",
+    href: "https://github.com/rezio23/SplashRocket.git",
+    live: "https://github.com/rezio23/SplashRocket.git",
+    image: "/splash.webp",
+    banner: "/splashMain.webp",
+  },
   {
     id: "cines",
     name: "CineS",
