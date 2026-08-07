@@ -88,7 +88,7 @@ export const about = {
   socialLinks: [
     { label: "GITHUB", href: "https://github.com/rezio23" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/v-sombath-23ps/" },
-    { label: "Instagram", href: "https://www.instagram.com/rezio_23/" },
+    { label: "Instagram", href: "https://www.instagram.com/r3zioo/" },
     { label: "Email", href: "vichheansombath@gmail.com" },
     { label: "X", href: "https://x.com/rezio_23" },
   ],
@@ -178,6 +178,16 @@ export const selectedProjects: SelectedProject[] = [
   //   live: "/on-progress?project=Cinema+Slop",
   // },
   {
+    id: "scholaris",
+    tags: ["Node.js", "React", "Flutter", "MySQL"],
+    title: "Scholaris",
+    description:
+      "ScholarisPage is a role-based React web application that provides the main user interface for administrators, teachers, and students. It connects to the Scholaris API backend and supports daily workflows such as attendance tracking, class schedules, gradebooks, fee management, certificates, and resource sharing.",
+    image: "/scholaris.webp",
+    href: "https://github.com/rezio23/ScholarisAPI.git",
+    live: "https://scholaris-educate.vercel.app/",
+  },
+  {
     id: "es-hub",
     tags: ["Kotlin", "Firebase", "AI"],
     title: "ES Hub",
@@ -193,7 +203,13 @@ export const selectedProjects: SelectedProject[] = [
     tags: ["Laravel", "jQuery", "AJAX", "Tailwind"],
     title: "The DS",
     description:
-      "A full-featured e-commerce web application for The DS, a premium multi-brand clothing store based in Phnom Penh, Cambodia. Built with Laravel 11, it offers a complete shopping experience with an AI-powered customer support chatbot, Bakong KHQR payment integration, Telegram order notifications, a custom admin dashboard, and a promotions engine.",
+      `Scholaris is a full-stack Student Information System I built to streamline school operations across web and mobile. It includes a Node.js/Express backend with a MySQL database managed by Sequelize, a React web portal for administrators, teachers, and students, and a native Android app for students.
+
+      The platform covers the full academic lifecycle: academic calendar management, class scheduling, enrollment, attendance, grading, billing with Stripe and Bakong KHQR payments, certificate issuance, and lesson resource sharing. A standout feature is the QR-based attendance flow — teachers generate QR codes from the web portal, and students check in instantly by scanning them with the Android app.
+
+      On the backend I implemented JWT authentication, role-based access control, automated Telegram and email notifications, payment webhooks, and a modular service-layer architecture. The web client uses React with Vite, Axios, Recharts, and PDF export capabilities. The Android app follows clean architecture principles with MVVM, Hilt dependency injection, Retrofit networking, and encrypted local token storage.
+
+      This project demonstrates my ability to design relational databases, build REST APIs, create responsive role-based web interfaces, and develop native mobile experiences that integrate with a shared backend.`,
     image: "/theds.webp",
     href: "https://github.com/rezio23/TheDS-Store.git",
     live: "#",
@@ -224,6 +240,42 @@ export const selectedProjects: SelectedProject[] = [
 
 export const myProjects: MyProject[] = [
   {
+    id: "scholaris-api",
+    name: "Scholaris API",
+    categories: ["Web Application"],
+    techstack: ["Node.js", "MySQL"],
+    description:
+      `REST API backend for the Scholaris school management platform. Built with Node.js, Express, and Sequelize over MySQL.`,
+    href: "https://github.com/rezio23/ScholarisAPI.git",
+    live: "https://scholaris-educate.vercel.app/",
+    image: "/scholaris.webp",
+    banner: "/scholaris.webp",
+  },
+  {
+    id: "scholaris-page",
+    name: "Scholaris Page",
+    categories: ["Web Application"],
+    techstack: ["React", "Tailwind"],
+    description:
+      `ScholarisPage is a role-based React web application that provides the main user interface for administrators, teachers, and students. It connects to the Scholaris API backend and supports daily workflows such as attendance tracking, class schedules, gradebooks, fee management, certificates, and resource sharing.`,
+    href: "https://github.com/rezio23/ScholarisEdu.git",
+    live: "https://scholaris-educate.vercel.app/",
+    image: "/scholaris.webp",
+    banner: "/scholaris.webp",
+  },
+  {
+    id: "scholaris-mobile",
+    name: "Scholaris Mobile",
+    categories: ["Mobile Application"],
+    techstack: ["Flutter", "Mobile Scanner"],
+    description:
+      `Native Android app for the Scholaris school management platform.`,
+    href: "https://github.com/rezio23/ScholarisMobile.git",
+    live: "https://github.com/rezio23/ScholarisMobile.git",
+    image: "/scholaris.webp",
+    banner: "/scholaris.webp",
+  },
+  {
     id: "splash",
     name: "SplashRocket",
     categories: ["Window Application"],
@@ -251,7 +303,7 @@ export const myProjects: MyProject[] = [
     id: "jakra",
     name: "JakraE-Learning",
     categories: ["First Website", "Education"],
-    techstack: ["HTML", "CSS", "JavaScript", "jQuery"],
+    techstack: ["HTML", "CSS", "jQuery"],
     description:
       "My first completed frontend Website with HTML5, CSS3, and Vanilla JavaScript. Jakra is designed to provide students with a seamless online education experience, featuring a sophisticated UI that honors the Khmer language and culture while maintaining modern web standards.",
     href: "https://github.com/rezio23/jakraelearning.git",
@@ -282,11 +334,11 @@ export const sideProjects: SideProject[] = [
     href: "https://github.com/rezio23/TheDS-Store.git",
   },
   {
-    title: "Bacii-Educator",
+    title: "Scholaris Mobile",
     description:
-      "Interactive educational platform with smooth animations and modern UI for enhanced learning experiences.",
+      "A Flutter student-attendance app migrated from the original native Android (Kotlin + Jetpack Compose) codebase. It is the mobile companion for students and connects to the Scholaris API server.",
     soon: false,
-    href: "/on-progress?project=Bacii-Educator",
+    href: "https://github.com/rezio23/ScholarisMobile.git",
   },
   {
     title: "ESHub",

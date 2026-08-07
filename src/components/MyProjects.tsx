@@ -202,7 +202,7 @@ export default function MyProjects() {
             </div>
             <div className="project-hover-right-inner">
               <h3 className="project-hover-label">About</h3>
-              <p className="project-hover-description">{activeProject.description}</p>
+              <p className="project-hover-description" style={{ whiteSpace: "pre-line" }}>{activeProject.description}</p>
 
               <h3 className="project-hover-label" style={{ marginTop: "32px" }}>
                 Tech Stack

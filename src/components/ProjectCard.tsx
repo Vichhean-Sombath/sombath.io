@@ -35,7 +35,7 @@ export default function ProjectCard({ tags, title, description, image, href, liv
           ))}
         </ul>
         <MotionText as="h3" className="text-xl font-normal mb-3" delay={100}>{title}</MotionText>
-        <MotionText as="p" className="text-sm text-text-secondary mb-6 leading-relaxed" delay={200}>
+        <MotionText as="p" className="text-sm text-text-secondary mb-6 leading-relaxed" delay={200} style={{ whiteSpace: "pre-line" }}>
           {description}
         </MotionText>
         <MotionText delay={300}>
