@@ -86,11 +86,12 @@ export const about = {
   heading: "backend architecture, web applications, distributed systems, and database designed",
   body: "I am currently open to software engineering internships and part-time roles in product-driven companies. I am also available for selected open-source contributions and freelance projects.",
   socialLinks: [
-    { label: "GITHUB", href: "https://github.com/rezio23" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/v-sombath-23ps/" },
-    { label: "Instagram", href: "https://www.instagram.com/r3zioo/" },
+    { label: "GITHUB", href: "https://github.com/Vichhean-Sombath" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/vichheansombath" },
+    { label: "Threads", href: "https://www.threads.com/@vichheansombath" },
+    { label: "Instagram", href: "https://www.instagram.com/vichheansombath" },
     { label: "Email", href: "vichheansombath@gmail.com" },
-    { label: "X", href: "https://x.com/rezio_23" },
+    { label: "X", href: "https://x.com/vichheansombath" },
   ],
   techStack: [
     "TypeScript",
