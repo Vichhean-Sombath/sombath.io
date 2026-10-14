@@ -43,6 +43,8 @@ export default function HeroSection() {
             position: "relative",
           }}
         >
+          <p className="journey-label hero-availability">OPEN FOR PROJECTS</p>
+
           <div
             className="logoTitle justify-center md:justify-start"
             style={{

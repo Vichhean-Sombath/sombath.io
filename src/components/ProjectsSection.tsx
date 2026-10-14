@@ -34,7 +34,7 @@ export default function ProjectsSection() {
               start: "top top",
               end: () => `+=${scrollAmount() * 1.5}`,
               pin: true,
-              scrub: 0.1,
+              scrub: 0.6,
               invalidateOnRefresh: true,
             },
           });

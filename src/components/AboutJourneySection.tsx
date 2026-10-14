@@ -27,18 +27,19 @@ export default function AboutJourneySection() {
     const ctx = gsap.context(() => {
       ScrollTrigger.matchMedia({
         "(min-width: 921px)": function () {
-          const maxScroll = track.scrollWidth - window.innerWidth;
-          if (maxScroll <= 0) return;
+          const scrollAmount = () => track.scrollWidth - wrapper.clientWidth;
+          if (scrollAmount() <= 0) return;
 
-          ScrollTrigger.create({
-            trigger: wrapper,
-            start: "top top",
-            end: () => `+=${maxScroll * 1.5}`,
-            pin: true,
-            scrub: 0.1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              gsap.set(track, { x: -self.progress * maxScroll });
+          gsap.to(track, {
+            x: () => -scrollAmount(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrapper,
+              start: "top top",
+              end: () => `+=${scrollAmount() * 1.5}`,
+              pin: true,
+              scrub: 0.6,
+              invalidateOnRefresh: true,
             },
           });
         },
