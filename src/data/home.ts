@@ -88,22 +88,19 @@ export const about = {
   socialLinks: [
     { label: "GITHUB", href: "https://github.com/Vichhean-Sombath" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/vichheansombath" },
-    { label: "Threads", href: "https://www.threads.com/@vichheansombath" },
     { label: "Instagram", href: "https://www.instagram.com/vichheansombath" },
     { label: "Email", href: "vichheansombath@gmail.com" },
     { label: "X", href: "https://x.com/vichheansombath" },
   ],
   techStack: [
-    "TypeScript",
-    "React",
+    "Spring Boot",
     "Node",
     "ASP .NET",
-    "Next.js",
+    "Flutter",
+    "React",
     "MongoDB",
     "PostgreSQL",
-    "Oracle",
     "Docker",
-    "Flutter",
   ],
   certifications: [
     {
@@ -111,8 +108,8 @@ export const about = {
       href: "https://verify.gov.kh/verify/aFniUn9MuSXdD7FNjYrlz?key=1d2a32e096875d26e765371b89b868899945370a577e6a63e3f3f23db62e659c",
     },
     { label: "B9Y1 Outstanding", href: "/outstanding.pdf" },
-    { label: "Web Frontend", href: "#" },
-    { label: "Web Backend", href: "#" },
+    { label: "Web Backend", href: "/backend_certificate.pdf" },
+    { label: "Flutter Development", href: "/flutter_development.pdf" },
   ],
   experiences: [
     { label: "12th RSA Clerical Officer Exam", href: "/experience1.pdf" },
@@ -159,10 +156,10 @@ export const journeyItems: JourneyItem[] = [
       "Diving deeper into the server side with Node.js and Express - now building and owning the full picture from database to browser.",
   },
   {
-    year: "Present",
-    title: "Full-stack Engineer",
+    year: "Aug 2026 - Present",
+    title: "Java & Flutter Development",
     description:
-      "Expanding beyond the stack - exploring Web Security, System Design & Architecture, and AI Prompt Engineering to build systems that are not just functional, but thoughtful and resilient.",
+      "Expanding from web to mobile - building APIs with Java and Spring Boot and shipping cross-platform apps with Flutter, backed by Web Security, System Design, and AI Prompt Engineering.",
   },
 ];
 
@@ -351,14 +348,12 @@ export const sideProjects: SideProject[] = [
 ];
 
 export const skills: Skill[] = [
-  { name: "TypeScript", width: 120 },
-  { name: "React", width: 80 },
+  { name: "Spring Boot", width: 120 },
   { name: "Node", width: 40 },
   { name: "ASP .NET", width: 70 },
-  { name: "Next.js", width: 90 },
+  { name: "Flutter", width: 80 },
+  { name: "React", width: 80 },
   { name: "MongoDB", width: 80 },
   { name: "PostgreSQL", width: 110 },
-  { name: "Oracle", width: 110 },
   { name: "Docker", width: 80 },
-  { name: "Flutter", width: 80 },
 ];
