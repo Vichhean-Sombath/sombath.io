@@ -1,30 +1,54 @@
 # Dependencies
-node_modules/
-package-lock.json
+/node_modules/
+/.pnp/
+.pnp.*
+/.yarn/*
+!/.yarn/patches
+!/.yarn/plugins
+!/.yarn/releases
+!/.yarn/versions
 
-# Next.js build output
-.next/
-out/
-dist/
+# Tests and coverage
+/coverage/
 
-# TypeScript
-tsconfig.tsbuildinfo
+# Next.js and production builds
+/.next/
+/out/
+/build/
+/dist/
 
-# Local env files
-.env
-.env*.local
+# Build and tool caches
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+/.turbo/
+/.cache/
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# Environment files (keep a safe template in Git)
+.env*
+!.env.example
 
-# OS
-.DS_Store
-Thumbs.db
+# Deployment-local state
+/.vercel/
+/.netlify/
 
-# Logs
+# Debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor settings and temporary files
+/.vscode/
+/.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.pem

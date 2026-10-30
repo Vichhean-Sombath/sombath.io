@@ -88,9 +88,9 @@ export const about = {
   socialLinks: [
     { label: "GITHUB", href: "https://github.com/Vichhean-Sombath" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/vichheansombath" },
-    { label: "Instagram", href: "https://www.instagram.com/vichheansombath" },
+    { label: "Channel", href: "https://t.me/stemcloud" },
     { label: "Email", href: "vichheansombath@gmail.com" },
-    { label: "X", href: "https://x.com/vichheansombath" },
+    { label: "Tik Tok", href: "https://www.tiktok.com/@halo_twentythree" },
   ],
   techStack: [
     "Spring Boot",
@@ -164,20 +164,39 @@ export const journeyItems: JourneyItem[] = [
 ];
 
 export const selectedProjects: SelectedProject[] = [
-  // {
-  //   id: "algo-viz",
-  //   tags: ["ASP .NET MVC", "Tailwind", "Jquery", "AJAX"],
-  //   title: "Cinema Slop",
-  //   description:
-  //     "A Full-stack web development project for Software Development internship at ACLEDA University of Business.",
-  //   image:
-  //     "https://cdn.dribbble.com/userupload/16314060/file/original-5145dc0a3df723c0cb40707ff2f07d8e.png?resize=1504x1128&vertical=center",
-  //   href: "/on-progress?project=Cinema+Slop",
-  //   live: "/on-progress?project=Cinema+Slop",
-  // },
+  {
+    id: "RIKSA",
+    tags: ["Spring Boot", "Flutter", "AI"],
+    title: "riksa",
+    description:
+      "StemC!oud is a Khmer-first study companion for Cambodian Grade 12 students preparing for the Bac II exam. It brings together subject-based lessons, practice questions, study resources, and a guided tutor experience to help students learn at their own pace. The project currently includes Mathematics and Biology learning content, with demo experiences for mock exams and progress tracking; some features, including live tutoring and saved progress, are not yet connected.",
+    image: "/riksa.webp",
+    href: "#",
+    live: "#",
+  },
+  {
+    id: "stemcloud",
+    tags: ["Next.js", "TypeScript", "AI"],
+    title: "StemC!oud",
+    description:
+      "StemC!oud is a Khmer-first study companion for Cambodian Grade 12 students preparing for the Bac II exam. It brings together subject-based lessons, practice questions, study resources, and a guided tutor experience to help students learn at their own pace. The project currently includes Mathematics and Biology learning content, with demo experiences for mock exams and progress tracking; some features, including live tutoring and saved progress, are not yet connected.",
+    image: "/stemcloud.webp",
+    href: "stemcloud.me",
+    live: "stemcloud.me",
+  },
+  {
+  id: "jakhok",
+  tags: ["Flutter", "FastAPI", "AI"],
+  title: "Jakhok",
+  description:
+    "Jakhok is a Khmer-first document scanner and OCR platform that converts photos, scanned PDFs, and document files into editable text. Its cross-platform Flutter app connects to a FastAPI service powered by a fine-tuned PaddleOCR-VL LoRA model, offering intelligent text-region detection, Khmer and English recognition, mathematical expression support, local document history, and multiple export formats. The project also includes a web studio for streaming OCR and comparing the fine-tuned model with the base model; AI chat is currently a demo experience.",
+  image: "/jakhok.webp",
+  href: "#",
+  live: "#",
+},
   {
     id: "scholaris",
-    tags: ["Node.js", "React", "Flutter", "MySQL"],
+    tags: ["Node.js", "React.js", "Flutter", "MySQL"],
     title: "Scholaris",
     description:
       "ScholarisPage is a role-based React web application that provides the main user interface for administrators, teachers, and students. It connects to the Scholaris API backend and supports daily workflows such as attendance tracking, class schedules, gradebooks, fee management, certificates, and resource sharing.",
@@ -212,17 +231,6 @@ export const selectedProjects: SelectedProject[] = [
     href: "https://github.com/rezio23/TheDS-Store.git",
     live: "#",
   },
-  // {
-  //   id: "chat-app",
-  //   tags: ["React", "Node", "Tailwind", "GSAP"],
-  //   title: "Bacii-Educator",
-  //   description:
-  //     "High-performance chat server written in Go with WebSocket support, Redis pub/sub, and horizontal scaling capabilities.",
-  //   image:
-  //     "https://elements-resized.envatousercontent.com/elements-cover-images/10042c6b-bec5-4596-a687-53f05463eba5?w=433&cf_fit=scale-down&q=85&format=auto&s=ea7756d743f40fe6a60cf504d5f6742fcaf073f435f0f647c4f061d105bd7d85",
-  //   href: "/on-progress?project=Bacii-Educator",
-  //   live: "/on-progress?project=Bacii-Educator",
-  // },
   {
     id: "splash",
     tags: ["C#", ".NET 10"],
@@ -237,6 +245,42 @@ export const selectedProjects: SelectedProject[] = [
 ];
 
 export const myProjects: MyProject[] = [
+  {
+    id: "riksa",
+    name: "RIKSA",
+    categories: ["Mobile Application"],
+    techstack: ["Spring Boot", "PostgreSQL", "Flutter"],
+    description:
+      `REST API backend for the Scholaris school management platform. Built with Node.js, Express, and Sequelize over MySQL.`,
+    href: "#",
+    live: "#",
+    image: "/riksa.webp",
+    banner: "",
+  },
+  {
+    id: "stemcloud",
+    name: "StemC!oud",
+    categories: ["Web Application"],
+    techstack: ["Next.js", "TypeScript"],
+    description:
+      `StemC!oud is a Khmer-first study companion for Cambodian Grade 12 students preparing for the Bac II exam. It brings together subject-based lessons, practice questions, study resources, and a guided tutor experience to help students learn at their own pace. The project currently includes Mathematics and Biology learning content, with demo experiences for mock exams and progress tracking; some features, including live tutoring and saved progress, are not yet connected.`,
+    href: "#",
+    live: "stemcloud.me",
+    image: "/stemcloud.webp",
+    banner: "",
+  },
+  {
+    id: "jakhok",
+    name: "Jakhok",
+    categories: ["Mobile Application"],
+    techstack: ["Flutter", "FastAPI", "AI"],
+    description:
+      `Jakhok is a Khmer-first document scanner and OCR platform that converts photos, scanned PDFs, and document files into editable text. Its cross-platform Flutter app connects to a FastAPI service powered by a fine-tuned PaddleOCR-VL LoRA model, offering intelligent text-region detection, Khmer and English recognition, mathematical expression support, local document history, and multiple export formats. The project also includes a web studio for streaming OCR and comparing the fine-tuned model with the base model; AI chat is currently a demo experience.`,
+    href: "#",
+    live: "#",
+    image: "/jakhok.webp",
+    banner: "",
+  },
   {
     id: "scholaris-api",
     name: "Scholaris API",
@@ -325,25 +369,25 @@ export const myProjects: MyProject[] = [
 
 export const sideProjects: SideProject[] = [
   {
+    title: "StemC!oud",
+    description:
+      "A Khmer-first study companion for Cambodian Grade 12 students, with subject-based lessons, practice questions, study resources, and guided tutoring for Bac II preparation.",
+    soon: false,
+    href: "https://stemcloud.me",
+  },
+  {
+    title: "Scholaris",
+    description:
+      "A full-stack student information system for administrators, teachers, and students, covering attendance, schedules, grading, billing, certificates, and resource sharing across web and mobile.",
+    soon: false,
+    href: "https://scholaris-educate.vercel.app/",
+  },
+  {
     title: "The DS",
     description:
-      "E-commerce platform for The DS clothing store with AI chatbot, Bakong KHQR payments, and Telegram notifications.",
+      "An e-commerce platform for The DS clothing store with an AI chatbot, Bakong KHQR payments, and Telegram notifications.",
     soon: false,
     href: "https://github.com/rezio23/TheDS-Store.git",
-  },
-  {
-    title: "Scholaris Mobile",
-    description:
-      "A Flutter student-attendance app migrated from the original native Android (Kotlin + Jetpack Compose) codebase. It is the mobile companion for students and connects to the Scholaris API server.",
-    soon: false,
-    href: "https://github.com/rezio23/ScholarisMobile.git",
-  },
-  {
-    title: "ESHub",
-    description:
-      "An AI-powered Android study companion built as a final project for CS 218 - Mobile Development for Android. The app helps students learn English, Khmer, and Chinese grammar, generate practice quizzes, chat with multiple AI models, translate text, summarize documents, and manage personal study notes.",
-    soon: false,
-    href: "https://github.com/rezio23/EsHub.git",
   },
 ];
 

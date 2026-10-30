@@ -18,8 +18,14 @@ export default function ProjectCard({ tags, title, description, image, href, liv
       <a href={href} target="_blank" rel="noopener noreferrer" className="imageMask glitch-container">
         <div
           className="c-glitch"
-          style={{ backgroundImage: `url(${image})`, aspectRatio: "16 / 9", width: "100%", backgroundSize: "cover", backgroundPosition: "center", position: "relative" }}
+          style={{ aspectRatio: "16 / 9", width: "100%", position: "relative" }}
         >
+          <img
+            src={image}
+            alt={`${title} project preview`}
+            draggable={false}
+            style={{ position: "absolute", inset: 0, zIndex: 1, width: "100%", height: "100%", objectFit: "cover" }}
+          />
           <div className="glitch-img" style={{ backgroundImage: `url(${image})` }} />
           <div className="glitch-img" style={{ backgroundImage: `url(${image})` }} />
           <div className="glitch-img" style={{ backgroundImage: `url(${image})` }} />
