@@ -165,11 +165,11 @@ export const journeyItems: JourneyItem[] = [
 
 export const selectedProjects: SelectedProject[] = [
   {
-    id: "RIKSA",
+    id: "riksa",
     tags: ["Spring Boot", "Flutter", "AI"],
-    title: "riksa",
+    title: "RIKSA",
     description:
-      "StemC!oud is a Khmer-first study companion for Cambodian Grade 12 students preparing for the Bac II exam. It brings together subject-based lessons, practice questions, study resources, and a guided tutor experience to help students learn at their own pace. The project currently includes Mathematics and Biology learning content, with demo experiences for mock exams and progress tracking; some features, including live tutoring and saved progress, are not yet connected.",
+      "Riksa is a bilingual (Khmer and English) learning platform that helps Cambodian Grade 12 students prepare for the Bac II exam, with STEM roadmaps, interactive lessons, and practice exercises.",
     image: "/riksa.webp",
     href: "#",
     live: "#",
@@ -251,7 +251,7 @@ export const myProjects: MyProject[] = [
     categories: ["Mobile Application"],
     techstack: ["Spring Boot", "PostgreSQL", "Flutter"],
     description:
-      `REST API backend for the Scholaris school management platform. Built with Node.js, Express, and Sequelize over MySQL.`,
+      `Riksa is a bilingual (Khmer and English) learning platform that helps Cambodian Grade 12 students prepare for the Bac II exam, with STEM roadmaps, interactive lessons, and practice exercises.`,
     href: "#",
     live: "#",
     image: "/riksa.webp",
