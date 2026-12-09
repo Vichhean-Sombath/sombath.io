@@ -1,19 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { Button } from "@/components/ui/button"
+import { about, site } from "@/content/site"
+import { getContributions } from "@/lib/contributions"
+import { ContributionsSection } from "@/components/site/contributions-section"
+import { EducationSection } from "@/components/site/education-section"
+import { ExperienceSection } from "@/components/site/experience-section"
+import { Hero } from "@/components/site/hero"
+import { LinePulse } from "@/components/site/line-pulse"
+import { ProjectsSection } from "@/components/site/projects-section"
+import { SiteFooter } from "@/components/site/site-footer"
+import { SiteHeader } from "@/components/site/site-header"
 
-export const Route = createFileRoute("/")({ component: App })
+export const Route = createFileRoute("/")({
+  loader: () => getContributions(site.githubUsername),
+  head: () => ({
+    meta: [
+      {
+        title: `${site.name} — ${site.position}`,
+      },
+      {
+        name: "description",
+        content: about.biography[0],
+      },
+    ],
+  }),
+  component: HomePage,
+})
 
-function App() {
+function HomePage() {
+  const contributions = Route.useLoaderData()
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-      </div>
+    <div className="relative mx-auto w-full max-w-[2400px]">
+      <LinePulse />
+      <SiteHeader />
+      <main>
+        <Hero />
+        <ExperienceSection />
+        <EducationSection />
+        <ProjectsSection />
+        <ContributionsSection data={contributions} />
+      </main>
+      <SiteFooter />
     </div>
   )
 }
