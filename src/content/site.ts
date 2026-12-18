@@ -15,7 +15,7 @@ export const site = {
   name: "Vichhean Sombath",
   nickname: "Rezio" as string | null, // shown under the name if set
   verified: false, // TODO: set true to show the verified indicator in the hero
-  position: "AI/Platform Engineer",
+  position: "AI/Software Engineer",
   company: "Cubis" as string | null,
   location: "Phnom Penh" as string | null,
   email: "vichheansombath@gmail.com",
